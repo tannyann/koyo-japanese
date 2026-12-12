@@ -338,9 +338,14 @@
         <input type="email" id="contact-email" name="email" autocomplete="email" required />
       </div>
       <div class="field">
+        <label for="contact-country" data-i18n="f_country">Nationality</label>
+        <select id="contact-country" name="nationality" required><option value="" data-i18n="f_country_ph">Select your nationality</option></select>
+      </div>
+      <div class="field">
         <label for="contact-message" data-i18n="f_msg">Message</label>
         <textarea id="contact-message" name="message" required data-i18n-ph="f_msg_ph" placeholder="Your level (if you know it), a few days and times that work for you, your time zone — and any questions..."></textarea>
       </div>
+      <p class="note lang-note" data-i18n="f_lang_note">Please note: I teach in English and Japanese only. Explanations and feedback in the session are in English.</p>
       <button type="submit" class="btn btn-primary" data-i18n="f_send">Send message</button>
       <p class="form-status" role="status" aria-atomic="true"></p>
       <p class="note" data-i18n="f_privacy" style="margin-top:14px">By sending, you agree to our <a href="/privacy/">Privacy Policy</a> (messages are delivered via Formspree, USA).</p>
@@ -371,7 +376,7 @@ const I18N = {
   en:{
     stat_online:"min · online conversation",
     f_sending:"Sending…",
-    f_success:"Message sent. I’ll reply by email.",
+    f_success:"Thank you — your request has been sent! I'll reply by email within 24 hours with a session time and a secure Stripe payment link ($50). Your booking is confirmed when you pay. If you don't see my email, please check your spam folder.",
     f_error:"Your message could not be sent. Please try again or email me.",
     stat2_pdf:"PDF report",
     lang_label:"Language",
@@ -386,6 +391,10 @@ const I18N = {
     con_resp:"Usually within 24 hours.",
     f_name:"Your name",
     f_email:"Email",
+    f_country:"Nationality",
+    f_country_ph:"Select your nationality",
+    f_other:"Other",
+    f_lang_note:"Please note: I teach in English and Japanese only. Explanations and feedback in the session are in English.",
     f_msg:"Message",
     f_send:"Send message",
     f_privacy:"By sending, you agree to our <a href=\"/privacy/\">Privacy Policy</a> (messages are delivered via Formspree, USA).",
@@ -545,7 +554,7 @@ const I18N = {
   ja:{
     stat_online:"分のオンライン会話",
     f_sending:"送信中…",
-    f_success:"メッセージを受け付けました。メールで返信します。",
+    f_success:"送信ありがとうございます! 24時間以内に、セッションの日時と Stripe の安全な支払いリンク($50)をメールでお送りします。お支払いで予約が確定します。メールが見当たらないときは、迷惑メールフォルダもご確認ください。",
     f_error:"送信できませんでした。もう一度試すか、メールでご連絡ください。",
     stat2_pdf:"以内にPDFをお届け",
     lang_label:"言語",
@@ -560,6 +569,10 @@ const I18N = {
     con_resp:"通常24時間以内。",
     f_name:"お名前",
     f_email:"メール",
+    f_country:"国籍",
+    f_country_ph:"国籍を選んでください",
+    f_other:"その他",
+    f_lang_note:"ご注意: レッスンで私が使える言語は英語と日本語だけです。セッション中の説明とフィードバックは英語で行います。",
     f_msg:"メッセージ",
     f_send:"メッセージを送る",
     f_privacy:"送信すると、<a href=\"/privacy/\">プライバシーポリシー</a>に同意したものとします(メッセージは米国の Formspree 経由で届きます)。",
@@ -719,7 +732,7 @@ const I18N = {
   ko:{
     stat_online:"분 온라인 대화",
     f_sending:"전송 중…",
-    f_success:"메시지가 전송되었습니다. 이메일로 답변드리겠습니다.",
+    f_success:"보내 주셔서 감사해요! 24시간 안에 세션 일정과 Stripe 안전 결제 링크($50)를 이메일로 보내 드려요. 결제하면 예약이 확정돼요. 메일이 보이지 않으면 스팸함도 확인해 주세요.",
     f_error:"메시지를 보내지 못했습니다. 다시 시도하거나 이메일로 연락해 주세요.",
     stat2_pdf:"이내 PDF 제공",
     lang_label:"언어",
@@ -734,6 +747,10 @@ const I18N = {
     con_resp:"보통 24시간 이내.",
     f_name:"이름",
     f_email:"이메일",
+    f_country:"국적",
+    f_country_ph:"국적을 선택해 주세요",
+    f_other:"기타",
+    f_lang_note:"참고: 수업에서 제가 쓸 수 있는 언어는 영어와 일본어뿐이에요. 세션 중 설명과 피드백은 영어로 진행해요.",
     f_msg:"메시지",
     f_send:"메시지 보내기",
     f_privacy:"보내시면 <a href=\"/privacy/\">개인정보 처리방침</a>에 동의한 것으로 봅니다(메시지는 미국의 Formspree를 거쳐 전달돼요).",
@@ -893,7 +910,7 @@ const I18N = {
   es:{
     stat_online:"min de conversación en línea",
     f_sending:"Enviando…",
-    f_success:"Mensaje enviado. Te responderé por correo.",
+    f_success:"¡Gracias, tu solicitud se ha enviado! En 24 horas te respondo por email con una hora para la sesión y un enlace de pago seguro de Stripe (50 $). Tu reserva se confirma al pagar. Si no ves mi email, revisa la carpeta de spam.",
     f_error:"No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.",
     stat2_pdf:"informe en PDF",
     lang_label:"Idioma",
@@ -908,6 +925,10 @@ const I18N = {
     con_resp:"Normalmente en 24 horas.",
     f_name:"Tu nombre",
     f_email:"Correo",
+    f_country:"Nacionalidad",
+    f_country_ph:"Elige tu nacionalidad",
+    f_other:"Otro",
+    f_lang_note:"Ten en cuenta: solo enseño en inglés y japonés. Las explicaciones y los comentarios de la sesión son en inglés.",
     f_msg:"Mensaje",
     f_send:"Enviar mensaje",
     f_privacy:"Al enviar, aceptas nuestra <a href=\"/privacy/\">Política de privacidad</a> (los mensajes llegan a través de Formspree, EE. UU.).",
@@ -1067,7 +1088,7 @@ const I18N = {
   fr:{
     stat_online:"min de conversation en ligne",
     f_sending:"Envoi en cours…",
-    f_success:"Message envoyé. Je te répondrai par e-mail.",
+    f_success:"Merci, ta demande a bien été envoyée ! Sous 24 h, je te réponds par e-mail avec un horaire et un lien de paiement Stripe sécurisé (50 $). Ta réservation est confirmée quand tu paies. Si tu ne vois pas mon e-mail, pense à vérifier tes spams.",
     f_error:"L’envoi a échoué. Réessaie ou contacte-moi par e-mail.",
     stat2_pdf:"rapport PDF",
     lang_label:"Langue",
@@ -1082,6 +1103,10 @@ const I18N = {
     con_resp:"En général sous 24 heures.",
     f_name:"Ton nom",
     f_email:"E-mail",
+    f_country:"Nationalité",
+    f_country_ph:"Choisis ta nationalité",
+    f_other:"Autre",
+    f_lang_note:"À noter : j'enseigne uniquement en anglais et en japonais. Les explications et les retours pendant la séance sont en anglais.",
     f_msg:"Message",
     f_send:"Envoyer le message",
     f_privacy:"En envoyant, tu acceptes notre <a href=\"/privacy/\">politique de confidentialité</a> (les messages passent par Formspree, aux États-Unis).",
@@ -1260,11 +1285,32 @@ function applyLang(lang){
   picker.value = lang;
   picker.setAttribute('aria-label', dict.lang_label);
   document.getElementById('navtoggle').setAttribute('aria-label', dict.menu_label);
+  fillCountries(lang);
+}
+
+// Nationality list: names in the page language, the English name is what gets sent.
+const COUNTRY_CODES = 'AD AE AF AG AI AL AM AO AR AS AT AU AW AZ BA BB BD BE BF BG BH BI BJ BM BN BO BR BS BT BW BY BZ CA CD CF CG CH CI CK CL CM CN CO CR CU CV CW CY CZ DE DJ DK DM DO DZ EC EE EG ER ES ET FI FJ FM FO FR GA GB GD GE GH GI GL GM GN GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IN IQ IR IS IT JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MG MH MK ML MM MN MO MR MT MU MV MW MX MY MZ NA NC NE NG NI NL NO NP NR NZ OM PA PE PF PG PH PK PL PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SI SK SL SM SN SO SR SS ST SV SY SZ TD TG TH TJ TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VN VU WS XK YE ZA ZM ZW'.split(' ');
+function fillCountries(lang){
+  const select = document.getElementById('contact-country');
+  if (!select) return;
+  const chosen = select.value;
+  let local, english;
+  try { local = new Intl.DisplayNames([lang], { type: 'region' }); english = new Intl.DisplayNames(['en'], { type: 'region' }); } catch {}
+  const name = (names, code) => (names && names.of(code)) || code;
+  const items = COUNTRY_CODES.map(code => ({ label: name(local, code), value: name(english, code) }))
+    .sort((a, b) => a.label.localeCompare(b.label, lang));
+  items.push({ label: (I18N[lang] || I18N.en).f_other, value: 'Other' });
+  select.length = 1;
+  items.forEach(item => select.add(new Option(item.label, item.value)));
+  select.value = chosen;
 }
 
 const updateMessage = enableForm(document.getElementById('contactForm'), () => {
-  const dict = I18N[document.documentElement.lang];
-  return { sending: dict.f_sending, success: dict.f_success, error: dict.f_error };
+  const lang = document.documentElement.lang;
+  const dict = I18N[lang];
+  // Show the reader's language, then English (once if the page is in English).
+  const both = key => lang === 'en' ? I18N.en[key] : dict[key] + '\n\n' + I18N.en[key];
+  return { sending: dict.f_sending, success: both('f_success'), error: both('f_error') };
 });
 const picker = document.getElementById('lang');
 const url = new URL(location.href);

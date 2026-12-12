@@ -188,7 +188,9 @@ input, textarea { width: 100%; padding: 10px 12px; border: 1px solid #777267; bo
 input::placeholder, textarea::placeholder { color: #aaa69c; }
 textarea { min-height: 100px; resize: vertical; }
 form .note { font-size: .79rem; }
-.form-status { margin-top: 12px; color: var(--ink); }
+.form-status { margin-top: 12px; color: var(--ink); white-space: pre-line; }
+.field select { width: 100%; padding: 10px 12px; border: 1px solid #777267; border-radius: 3px; background: var(--paper); color: var(--ink); }
+.lang-note { margin: 4px 0 14px; }
 .form-status:empty { margin: 0; }
 button:disabled { cursor: progress; }
 footer { padding: 38px 0 28px; }
