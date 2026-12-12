@@ -13,554 +13,94 @@
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
-<style>
-  :root{
-    --ink:#f5f3ef;
-    --paper:#0a0a0a;
-    --paper-2:#111111;
-    --surface:#161616;
-    --surface-2:#1c1c1c;
-    --accent:#d4a853;
-    --accent-soft:rgba(212,168,83,.15);
-    --accent-2:#c8442f;
-    --muted:#8a8680;
-    --line:rgba(255,255,255,.08);
-    --line-strong:rgba(255,255,255,.14);
-    --card:#141414;
-    --radius:4px;
-    --shadow:0 24px 64px rgba(0,0,0,.45);
-    --maxw:1080px;
-    --serif:"Cormorant Garamond", Georgia, serif;
-    --sans:"DM Sans", "Hiragino Kaku Gothic ProN", sans-serif;
-    --sec-y:clamp(48px,6vw,72px);
-    --sec-y-lg:clamp(64px,8vw,96px);
-    --block-gap:clamp(24px,3.5vw,40px);
-    --stack:18px;
-  }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth;color-scheme:dark}
-  body{
-    font-family:var(--sans);
-    background:var(--paper);
-    color:var(--ink);
-    line-height:1.7;
-    -webkit-font-smoothing:antialiased;
-  }
-  h1,h2,h3{
-    font-family:var(--serif);
-    line-height:1.12;
-    font-weight:600;
-    letter-spacing:-.02em;
-  }
-  a{color:inherit;text-decoration:none}
-  section{padding:var(--sec-y) 24px}
-  section.section-lg{padding:var(--sec-y-lg) 24px}
-  section.section-sm{padding:clamp(40px,5vw,56px) 24px}
-  .wrap{max-width:var(--maxw);margin:0 auto}
-  .accent{color:var(--accent);font-style:italic}
-  .eyebrow{
-    font-family:var(--sans);
-    font-size:.68rem;
-    font-weight:700;
-    letter-spacing:.22em;
-    text-transform:uppercase;
-    color:var(--accent);
-    margin-bottom:14px;
-  }
-  .lead{font-size:1.05rem;color:var(--muted);max-width:58ch;line-height:1.75}
-
-  /* NAV */
-  header{
-    position:sticky;top:0;z-index:50;
-    background:rgba(10,10,10,.88);
-    backdrop-filter:blur(16px);
-    border-bottom:1px solid var(--line);
-  }
-  nav{max-width:var(--maxw);margin:0 auto;display:flex;align-items:center;justify-content:space-between;padding:16px 24px;gap:16px}
-  .brand{display:flex;align-items:center;gap:12px;font-family:var(--serif);font-weight:600;font-size:1.2rem;color:var(--ink)}
-  .brand img.mark{
-    width:40px;height:40px;display:block;flex:0 0 auto;
-    object-fit:contain;
-  }
-  .navlinks{display:flex;gap:28px;align-items:center}
-  .navlinks a{
-    font-size:.72rem;font-weight:700;
-    letter-spacing:.1em;text-transform:uppercase;
-    color:var(--muted);
-    transition:color .15s;
-  }
-  .navlinks a:hover{color:var(--ink)}
-  .lang{display:flex;gap:2px;border:1px solid var(--line);padding:3px}
-  .lang button{
-    border:0;background:transparent;font:inherit;
-    font-size:.7rem;font-weight:700;color:var(--muted);
-    padding:5px 9px;cursor:pointer;transition:all .15s;
-  }
-  .lang button.active{background:var(--ink);color:var(--paper)}
-  .navtoggle{display:none;border:0;background:transparent;font-size:1.4rem;cursor:pointer;color:var(--ink)}
-
-  /* HERO */
-  .hero{
-    background:
-      radial-gradient(900px 480px at 85% -5%, rgba(212,168,83,.12) 0, transparent 55%),
-      radial-gradient(700px 400px at 5% 100%, rgba(200,68,47,.06) 0, transparent 50%),
-      var(--paper);
-    padding-top:100px;padding-bottom:100px;
-    border-bottom:1px solid var(--line);
-  }
-  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
-  .hero h1{font-size:clamp(2.4rem,5vw,3.8rem);line-height:1.02}
-  .hero .lead{margin-top:22px;font-size:1.05rem}
-  .cta{display:flex;gap:14px;margin-top:36px;flex-wrap:wrap}
-  .btn{
-    display:inline-flex;align-items:center;gap:8px;
-    padding:15px 32px;
-    font-family:var(--sans);font-size:.75rem;font-weight:700;
-    letter-spacing:.12em;text-transform:uppercase;
-    cursor:pointer;border:1px solid transparent;
-    transition:background .15s,color .15s,border-color .15s,transform .15s;
-  }
-  .btn:hover{transform:translateY(-1px)}
-  .btn-primary{
-    background:var(--accent);color:#0a0a0a;border-color:var(--accent);
-  }
-  .btn-primary:hover{background:#e0bc6a;border-color:#e0bc6a}
-  .btn-ghost{
-    background:transparent;border-color:var(--line-strong);color:var(--ink);
-  }
-  .btn-ghost:hover{background:rgba(255,255,255,.04);border-color:var(--muted)}
-  .hero-card{
-    background:var(--surface);
-    border:1px solid var(--line-strong);
-    border-radius:var(--radius);
-    padding:32px;
-    box-shadow:var(--shadow);
-    position:relative;
-    overflow:hidden;
-  }
-  .hero-card::before{
-    content:"";
-    position:absolute;top:0;left:0;right:0;height:1px;
-    background:linear-gradient(90deg,transparent,var(--accent),transparent);
-    opacity:.6;
-  }
-  .hero-card h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-bottom:18px}
-  .checkline{display:flex;gap:12px;align-items:flex-start;margin:12px 0;font-size:.92rem;color:rgba(245,243,239,.9)}
-  .checkline .dot{
-    flex:0 0 auto;width:20px;height:20px;border-radius:2px;
-    background:var(--accent-soft);color:var(--accent);
-    display:grid;place-items:center;font-size:.7rem;font-weight:800;margin-top:2px;
-  }
-  .stats{display:flex;gap:32px;margin-top:32px;flex-wrap:wrap;padding-top:28px;border-top:1px solid var(--line)}
-  .stat b{display:block;font-family:var(--serif);font-size:2rem;font-weight:600;color:var(--accent);line-height:1}
-  .stat span{font-size:.78rem;color:var(--muted);margin-top:6px;display:block;letter-spacing:.04em}
-
-  /* GENERIC SECTION HEADS */
-  .sec-head h2{font-size:clamp(1.9rem,3.5vw,2.75rem)}
-  .sec-head p{margin-top:14px;color:var(--muted);font-size:.98rem}
-  .alt{background:var(--paper-2)}
-
-  /* ABOUT */
-  .about-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,48px);align-items:center}
-  .about-photo{position:relative}
-  .about-photo img{
-    width:100%;border-radius:var(--radius);
-    box-shadow:var(--shadow);display:block;
-    aspect-ratio:3/4;object-fit:cover;
-    background:var(--surface);
-    border:1px solid var(--line-strong);
-  }
-  .about-photo .photo-cap{
-    position:absolute;left:16px;bottom:16px;
-    background:rgba(10,10,10,.85);color:var(--accent);
-    font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;
-    padding:8px 14px;border:1px solid var(--line-strong);
-    backdrop-filter:blur(8px);
-  }
-  .about-body p{margin-top:18px;color:var(--muted);font-size:.96rem}
-  .about-body p:first-of-type{color:var(--ink);font-size:1.05rem}
-  .about-facts{list-style:none;display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
-  .about-facts li{
-    background:var(--surface);border:1px solid var(--line);
-    padding:8px 16px;font-size:.78rem;font-weight:700;
-    letter-spacing:.06em;text-transform:uppercase;color:var(--muted);
-  }
-  .about-facts li::before{
-    content:"";display:inline-block;width:6px;height:6px;
-    background:var(--accent);margin-right:8px;vertical-align:middle;
-  }
-  @media(max-width:780px){.about-grid{grid-template-columns:1fr;gap:32px}.about-photo{max-width:360px;margin:0 auto}}
-
-  /* CURRICULUM */
-  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .card{
-    background:var(--surface);border:1px solid var(--line);
-    border-radius:var(--radius);padding:28px;
-    transition:border-color .15s;
-  }
-  .card:hover{border-color:var(--line-strong)}
-  .card .lvl{font-size:.65rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
-  .card h3{font-size:1.35rem;margin:10px 0 12px}
-  .card ul{list-style:none;margin-top:16px}
-  .card li{position:relative;padding-left:18px;margin:9px 0;font-size:.9rem;color:var(--muted)}
-  .card li::before{content:"";position:absolute;left:0;top:10px;width:5px;height:5px;background:var(--accent);opacity:.7}
-
-  /* MATERIALS */
-  .mats{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .mat{
-    display:flex;gap:18px;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);padding:24px;
-    transition:border-color .15s;
-  }
-  .mat:hover{border-color:var(--line-strong)}
-  .mat .ico{
-    flex:0 0 auto;width:48px;height:48px;border-radius:var(--radius);
-    background:var(--accent-soft);color:var(--accent);
-    display:grid;place-items:center;font-size:1.2rem;
-    border:1px solid rgba(212,168,83,.2);
-  }
-  .mat h3{font-family:var(--sans);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:8px}
-  .mat p{font-size:.9rem;color:var(--muted);line-height:1.6}
-
-  /* PRICING */
-  .prices{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;align-items:stretch}
-  .price{
-    position:relative;background:var(--surface);
-    border:1px solid var(--line);border-radius:var(--radius);
-    padding:28px 22px;display:flex;flex-direction:column;
-  }
-  .price.pop{
-    border-color:var(--accent);
-    background:linear-gradient(180deg,rgba(212,168,83,.08) 0%,var(--surface) 40%);
-    box-shadow:0 0 0 1px rgba(212,168,83,.2),var(--shadow);
-  }
-  .badge{
-    position:absolute;top:0;left:0;right:0;
-    background:var(--accent);color:#0a0a0a;
-    text-align:center;font-size:.62rem;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;padding:7px;
-  }
-  .price.pop{padding-top:40px}
-  .price h3{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
-  .price.pop h3{color:var(--accent)}
-  .amount{font-family:var(--serif);font-size:2.5rem;font-weight:600;margin:14px 0 0;line-height:1;color:var(--ink)}
-  .amount span{font-family:var(--sans);font-size:.85rem;color:var(--muted);font-weight:500}
-  .price .yen{font-size:.78rem;color:var(--muted);margin:4px 0 10px}
-  .price .desc{font-size:.86rem;color:var(--muted);min-height:52px;line-height:1.55}
-  .price ul{list-style:none;margin:20px 0;flex:1}
-  .price li{position:relative;padding-left:20px;margin:8px 0;font-size:.86rem;color:rgba(245,243,239,.85)}
-  .price li::before{content:"✓";position:absolute;left:0;color:var(--accent);font-weight:700;font-size:.8rem}
-  .price .btn{width:100%;justify-content:center}
-  .note{text-align:center;color:var(--muted);font-size:.84rem;margin-top:28px;line-height:1.65}
-
-  /* BOOKING */
-  .booking-embed{
-    background:var(--surface);border:1px dashed var(--line-strong);
-    border-radius:var(--radius);min-height:420px;
-    display:grid;place-items:center;text-align:center;padding:48px;color:var(--muted);
-  }
-  .booking-embed .big{font-family:var(--serif);font-size:1.5rem;font-weight:600;color:var(--ink);margin-bottom:10px}
-  .booking-embed code{background:var(--paper-2);padding:2px 8px;border-radius:2px;font-size:.85rem;border:1px solid var(--line)}
-
-  /* CONTACT */
-  .contact-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
-  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:32px}
-  .field{margin-bottom:18px}
-  label{display:block;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-  input,textarea,select{
-    width:100%;padding:12px 14px;
-    border:1px solid var(--line);border-radius:var(--radius);
-    font:inherit;background:var(--paper);color:var(--ink);
-  }
-  input:focus,textarea:focus,select:focus{outline:1px solid var(--accent);border-color:var(--accent)}
-  .field-static{
-    width:100%;padding:12px 14px;
-    border:1px solid var(--line);border-radius:var(--radius);
-    font:inherit;background:var(--paper-2);color:var(--ink);
-  }
-  textarea{min-height:120px;resize:vertical}
-  .contact-side h3{margin:24px 0 6px;font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
-  .contact-side p{color:var(--muted);font-size:.92rem}
-  .contact-side a{border-bottom:1px solid var(--accent);color:var(--ink)}
-
-  /* FOOTER */
-  footer{background:#050505;color:var(--muted);padding:56px 24px;border-top:1px solid var(--line)}
-  .foot{max-width:var(--maxw);margin:0 auto;display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;align-items:center}
-  .foot .brand{color:var(--ink)}
-  .foot a{color:var(--muted);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-left:20px;transition:color .15s}
-  .foot a:hover{color:var(--accent)}
-
-  @media(max-width:1000px){
-    .prices{grid-template-columns:repeat(2,1fr)}
-  }
-  @media(max-width:860px){
-    .hero-grid,.contact-grid{grid-template-columns:1fr}
-    .cards,.mats,.prices{grid-template-columns:1fr}
-    .navlinks{display:none}
-    .navtoggle{display:block}
-    nav.open .navlinks{
-      display:flex;position:absolute;top:100%;left:0;right:0;
-      flex-direction:column;background:rgba(10,10,10,.98);
-      padding:20px 24px;border-bottom:1px solid var(--line);gap:18px;
-    }
-  }
-
-  /* PROMO */
-  .promo-banner{
-    background:linear-gradient(90deg,#0a0a0a,#141414,#0a0a0a);
-    color:var(--ink);text-align:center;
-    padding:20px 24px;font-size:.82rem;font-weight:700;
-    letter-spacing:.06em;line-height:1.55;
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .promo-banner em{font-style:normal;color:var(--accent)}
-
-  /* METHOD */
-  .method-flow{
-    display:flex;gap:0;margin:36px 0 0;
-    border:1px solid var(--line);border-radius:var(--radius);
-    overflow:hidden;background:var(--surface);
-  }
-  .flow-step{flex:1;padding:24px 16px;text-align:center;border-right:1px solid var(--line)}
-  .flow-step:last-child{border-right:0}
-  .flow-step .step-tag{font-size:.62rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:10px}
-  .flow-step b{display:block;font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--ink)}
-  .flow-step.human{background:rgba(212,168,83,.06)}
-  .flow-step.human .step-tag{color:var(--accent)}
-  .hybrid-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
-  .hybrid-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .15s}
-  .hybrid-card:hover{border-color:var(--line-strong)}
-  .hybrid-card .tag{
-    display:inline-block;font-size:.62rem;font-weight:700;
-    letter-spacing:.12em;text-transform:uppercase;
-    padding:4px 10px;margin-bottom:14px;
-    border:1px solid var(--line);color:var(--muted);
-  }
-  .hybrid-card.ai .tag{background:var(--ink);color:var(--paper);border-color:var(--ink)}
-  .hybrid-card.human .tag{background:var(--accent);color:#0a0a0a;border-color:var(--accent)}
-  .hybrid-card h3{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px;color:var(--ink)}
-  .hybrid-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
-  .compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:36px}
-  .compare-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .compare-col.highlight{border-color:rgba(212,168,83,.35);background:linear-gradient(180deg,rgba(212,168,83,.06),var(--surface))}
-  .compare-head{
-    padding:14px 20px;font-size:.68rem;font-weight:700;
-    letter-spacing:.12em;text-transform:uppercase;
-    background:var(--paper-2);color:var(--muted);
-    border-bottom:1px solid var(--line);
-  }
-  .compare-col.highlight .compare-head{color:var(--accent);background:rgba(212,168,83,.08)}
-  .compare-item{padding:14px 20px;border-bottom:1px solid var(--line);font-size:.88rem;color:var(--muted)}
-  .compare-item:last-child{border-bottom:0}
-  .compare-col.highlight .compare-item{color:rgba(245,243,239,.88)}
-
-  /* PERSONALIZE */
-  .pers-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-  .pers-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;transition:border-color .15s}
-  .pers-card:hover{border-color:var(--line-strong)}
-  .pers-card .num{font-family:var(--serif);font-size:2.4rem;font-weight:600;color:var(--accent);line-height:1;opacity:.9}
-  .pers-card h3{font-family:var(--sans);font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin:14px 0 10px}
-  .pers-card p{font-size:.9rem;color:var(--muted);line-height:1.65}
-
-  /* TRACKS & THEMES */
-  .tracks{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-  .track{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;transition:border-color .15s}
-  .track:hover{border-color:var(--line-strong)}
-  .track .tag{
-    display:inline-block;font-size:.62rem;font-weight:700;
-    letter-spacing:.12em;text-transform:uppercase;
-    background:var(--paper-2);border:1px solid var(--line);
-    padding:4px 10px;margin-bottom:12px;color:var(--muted);
-  }
-  .track h3{font-size:1.3rem;margin:4px 0 10px}
-  .track p{font-size:.9rem;color:var(--muted);line-height:1.65}
-  .track .for{margin-top:14px;font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--accent)}
-  .themes-wrap{margin-top:32px}
-  .themes{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .theme-col{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .theme-col h4{
-    padding:16px 20px;font-size:.68rem;font-weight:700;
-    letter-spacing:.14em;text-transform:uppercase;
-    color:var(--accent);background:var(--paper-2);
-    border-bottom:1px solid var(--line);
-  }
-  .theme-item{padding:14px 20px;border-bottom:1px solid var(--line)}
-  .theme-item:last-child{border-bottom:0}
-  .theme-item strong{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
-  .theme-item span{font-size:.84rem;color:var(--muted)}
-
-
-  /* CTA BANNER */
-  .cta-banner{
-    text-align:center;padding:72px 24px;
-    background:
-      radial-gradient(600px 300px at 50% 0%, rgba(212,168,83,.1) 0, transparent 70%),
-      var(--paper-2);
-    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  }
-  .cta-banner h2{font-size:clamp(1.8rem,3.5vw,2.6rem);max-width:20ch;margin:0 auto}
-  .cta-banner p{margin:16px auto 0;max-width:50ch;color:var(--muted)}
-  .cta-banner .btn{margin-top:28px}
-
-  .nav-cta{
-    background:var(--accent)!important;color:#0a0a0a!important;
-    padding:9px 18px!important;border:1px solid var(--accent)!important;
-  }
-  .nav-cta:hover{background:#e0bc6a!important;border-color:#e0bc6a!important;color:#0a0a0a!important}
-
-
-  .sec-head{max-width:56ch;margin-bottom:var(--block-gap)}
-  .sec-head.wide{max-width:68ch}
-  .sec-head.compact{margin-bottom:calc(var(--block-gap) * .75)}
-  .sec-gap{margin-top:var(--block-gap)}
-  .sec-gap-lg{margin-top:calc(var(--block-gap) * 1.15)}
-  .hero{padding-top:var(--sec-y-lg);padding-bottom:var(--sec-y-lg)}
-
-  /* AUDIENCE */
-  .aud-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-  .aud-card{background:var(--surface);border:1px solid var(--line);padding:26px 24px;border-radius:var(--radius)}
-  .aud-card .tag{font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:10px;display:block}
-  .aud-card h3{font-size:1.25rem;margin-bottom:10px}
-  .aud-card p{font-size:.88rem;color:var(--muted);line-height:1.65}
-  .aud-card .for{margin-top:12px;font-size:.72rem;font-weight:700;color:rgba(212,168,83,.85);letter-spacing:.04em}
-
-  /* TIMELINE */
-  .timeline{border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
-  .tl-row{display:grid;grid-template-columns:88px 1fr;gap:0;border-bottom:1px solid var(--line)}
-  .tl-row:last-child{border-bottom:0}
-  .tl-time{padding:16px 14px;background:var(--paper-2);font-size:.72rem;font-weight:700;letter-spacing:.06em;color:var(--accent);border-right:1px solid var(--line);display:flex;align-items:center}
-  .tl-body{padding:16px 20px}
-  .tl-body strong{display:block;font-size:.88rem;font-weight:600;margin-bottom:4px}
-  .tl-body span{font-size:.84rem;color:var(--muted);line-height:1.55}
-
-  /* ARC */
-  .arc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-  .arc-card{background:var(--surface);border:1px solid var(--line);padding:20px 18px;border-radius:var(--radius)}
-  .arc-card .num{font-family:var(--serif);font-size:1.6rem;color:var(--accent);line-height:1;opacity:.85}
-  .arc-card h4{font-family:var(--sans);font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin:10px 0 8px;color:var(--ink)}
-  .arc-card p{font-size:.82rem;color:var(--muted);line-height:1.6}
-
-  /* TRIAL GRID */
-  .trial-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-top:8px}
-  .trial-item{background:var(--surface);border:1px solid var(--line);padding:18px 14px;border-radius:var(--radius);text-align:center}
-  .trial-item b{display:block;font-size:.78rem;font-weight:700;color:var(--ink);margin-bottom:6px;line-height:1.35}
-  .trial-item span{font-size:.75rem;color:var(--muted);line-height:1.5}
-  .trial-note{margin-top:20px;padding:16px 20px;border:1px solid rgba(212,168,83,.25);background:rgba(212,168,83,.06);font-size:.88rem;color:var(--muted);text-align:center;border-radius:var(--radius)}
-
-  /* DELIVERY STRIP */
-  .deliv-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:calc(var(--block-gap) * .85)}
-  .deliv-item{text-align:center;padding:14px 12px;border:1px solid var(--line);background:var(--surface);font-size:.78rem;font-weight:600;color:var(--muted);letter-spacing:.03em;border-radius:var(--radius);line-height:1.45}
-  .deliv-head{margin-top:calc(var(--block-gap) * .9);margin-bottom:12px;font-size:.68rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);text-align:center}
-
-  /* BOOK STEPS */
-  .book-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:var(--block-gap)}
-  .book-step{background:var(--surface);border:1px solid var(--line);padding:20px 18px;border-radius:var(--radius)}
-  .book-step .num{font-family:var(--serif);font-size:1.4rem;color:var(--accent);line-height:1;margin-bottom:10px}
-  .book-step b{display:block;font-size:.88rem;font-weight:600;margin-bottom:6px}
-  .book-step span{font-size:.82rem;color:var(--muted);line-height:1.55}
-
-  /* FAQ */
-  .faq-list{max-width:720px}
-  .faq-item{border-bottom:1px solid var(--line);padding:20px 0}
-  .faq-item:first-child{padding-top:0}
-  .faq-item strong{display:block;font-size:.95rem;font-weight:600;color:var(--ink);margin-bottom:8px}
-  .faq-item p{font-size:.88rem;color:var(--muted);line-height:1.65}
-
-  .flow-step small{display:block;margin-top:8px;font-size:.72rem;color:var(--muted);line-height:1.45;font-weight:500;font-family:var(--sans)}
-
-  .cta-banner{padding:var(--sec-y-lg) 24px}
-  .promo-banner{padding:16px 24px}
-
-  @media(max-width:960px){
-    .aud-grid{grid-template-columns:1fr 1fr}
-  }
-  @media(max-width:860px){
-    .aud-grid,.arc-grid,.trial-grid,.deliv-strip,.book-steps{grid-template-columns:1fr}
-    .tl-row{grid-template-columns:72px 1fr}
-  }
-
-  @media(max-width:860px){
-    .hybrid-grid,.pers-grid,.tracks,.themes,.compare,.method-flow{grid-template-columns:1fr;flex-direction:column}
-    .flow-step{border-right:0;border-bottom:1px solid var(--line)}
-    .flow-step:last-child{border-bottom:0}
-  }
-
-  /* checkup (2026-12) */
-  .prices.one{grid-template-columns:minmax(0,460px);justify-content:center}
-  .prices.one .price .desc{min-height:0}
-  .pr-terms{font-size:.76rem;color:var(--muted);margin-top:10px;text-align:center}
-  .aud-note{margin-top:22px;font-size:.86rem;color:var(--muted);text-align:center}
-  .report-grid{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:36px;align-items:start}
-  .rep-list{list-style:none}
-  .rep-list li{position:relative;padding:12px 0 12px 26px;border-bottom:1px solid var(--line);font-size:.92rem;color:rgba(245,243,239,.85)}
-  .rep-list li::before{content:"✓";position:absolute;left:0;top:12px;color:var(--accent);font-weight:700}
-  .rep-list b{color:var(--ink)}
-  .sample{border:1px solid var(--line-strong);background:var(--surface);border-radius:var(--radius);padding:24px}
-  .smp-label{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:14px}
-  .smp-top{display:grid;grid-template-columns:auto 1fr;gap:22px;align-items:start;margin-bottom:16px}
-  .smp-k{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-bottom:4px}
-  .smp-lc{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--accent);font-weight:700}
-  .smp-lc small{font-size:1rem;color:var(--muted)}
-  .smp-v{font-size:.88rem}
-  .smp-bars{display:grid;gap:7px;margin-bottom:18px}
-  .smp-bar{display:grid;grid-template-columns:9.5em 1fr 1.2em;gap:10px;align-items:center;font-size:.8rem;color:var(--muted)}
-  .smp-bar i{display:block;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--accent) calc(var(--v)*20%),var(--line-strong) 0)}
-  .smp-bar b{color:var(--ink);text-align:right}
-  .smp-scene{border-top:1px solid var(--line);padding-top:14px}
-  .smp-scene p{font-size:.88rem;margin:6px 0}
-  .smp-tag{display:inline-block;font-size:.7rem;color:var(--accent);border:1px solid var(--accent-soft);padding:1px 6px;margin-right:6px;border-radius:3px}
-  .smp-note{font-size:.76rem;color:var(--muted);margin-top:12px}
-  @media(max-width:860px){.report-grid{grid-template-columns:1fr}.smp-bar{grid-template-columns:8em 1fr 1.2em}}
-</style>
+<link rel="stylesheet" href="assets/checkup.css" />
 </head>
 <body>
 
 <header>
   <nav id="nav">
-    <a href="#top" class="brand"><img class="mark" src="assets/logo.png" width="40" height="40" alt="Sensei Japan" /><span>Sensei Japan</span></a>
-    <div class="navlinks">
+    <a href="#top" class="brand"><img class="mark" src="assets/logo.svg" width="40" height="40" alt="" /><span>Sensei Japan</span></a>
+    <div class="navlinks" id="navlinks">
       <a href="#how" data-i18n="nav_how">How it works</a>
       <a href="#report" data-i18n="nav_report">The report</a>
       <a href="#pricing" data-i18n="nav_price">Price</a>
       <a href="#faq" data-i18n="nav_faq">FAQ</a>
-      <a href="#pricing" class="nav-cta" data-i18n="nav_book">Book</a>
+      <a href="#pricing" class="nav-cta buy" data-i18n="nav_book">Book</a>
     </div>
-    <div style="display:flex;align-items:center;gap:10px">
-      <div class="lang" id="lang">
-        <button data-lang="en" class="active">EN</button>
-        <button data-lang="ja">日本語</button>
-        <button data-lang="ko">한국어</button>
-        <button data-lang="es">ES</button>
-        <button data-lang="fr">FR</button>
-      </div>
-      <button class="navtoggle" id="navtoggle" aria-label="menu">☰</button>
+    <div class="nav-tools">
+      <select id="lang" aria-label="Language">
+        <option lang="en" value="en">English</option>
+        <option lang="ja" value="ja">日本語</option>
+        <option lang="ko" value="ko">한국어</option>
+        <option lang="es" value="es">Español</option>
+        <option lang="fr" value="fr">Français</option>
+      </select>
+      <button class="navtoggle" id="navtoggle" aria-label="Menu" aria-controls="navlinks" aria-expanded="false"><span aria-hidden="true"></span></button>
     </div>
   </nav>
 </header>
 
+<main>
 <!-- HERO -->
 <section class="hero section-lg" id="top">
   <div class="wrap hero-grid">
     <div>
       <div class="eyebrow" data-i18n="hero_eyebrow">Japanese Speaking Checkup</div>
       <h1 data-i18n="hero_title">How does your Japanese <span class="accent">really sound</span> to a Japanese person?</h1>
-      <p class="lead" data-i18n="hero_lead">You've studied with apps and AI, but you're not sure how you'd do in a real conversation. Talk with me for 45 minutes. Within 24 hours you get a written report: your score on a 5-point standard, why you get stuck, and exactly what to practice this month.</p>
-      <div class="cta">
-        <a href="#pricing" class="btn btn-primary buy" data-i18n="hero_cta1">Book your checkup — $50</a>
-        <a href="#report" class="btn btn-ghost" data-i18n="hero_cta2">See what's in the report</a>
-      </div>
       <div class="stats">
         <div class="stat"><b>45</b><span data-i18n="stat1">min of live conversation</span></div>
-        <div class="stat"><b data-i18n="stat2_b">24h</b><span data-i18n="stat2">written report</span></div>
-        <div class="stat"><b>$50</b><span data-i18n="stat3">one-time, no subscription</span></div>
+        <div class="stat"><b data-i18n="stat2_b">24h</b><span data-i18n="stat2_pdf">PDF report</span></div>
+        <div class="stat"><b>US$50</b><span data-i18n="stat3">one-time, no subscription</span></div>
       </div>
+      <div class="cta">
+        <a href="#pricing" class="btn btn-primary buy" data-i18n="pr_btn">Book &amp; pay — $50</a>
+        <a href="#report" class="btn btn-ghost" data-i18n="hero_cta2">See what's in the report</a>
+      </div>
+      <p class="lead" data-i18n="hero_lead">You've studied with apps and AI, but you're not sure how you'd do in a real conversation. Talk with me for 45 minutes. Within 24 hours you get a written report: your score on a 5-point standard, why you get stuck, and exactly what to practice this month.</p>
     </div>
+    <div class="proof-stage">
+      <figure class="proof-sheet">
+        <figcaption class="sheet-mast"><img src="assets/logo.svg" width="30" height="30" alt=""><span>Sensei Japan</span><b>PDF</b></figcaption>
+        <p class="smp-label" data-i18n="smp_label">Sample — fictional student</p>
+        <p class="sheet-title">Koyo Speaking Standard</p>
+        <div class="sheet-score"><span data-i18n="smp_lc">Listener comfort</span><strong>3 <small>/ 5</small></strong></div>
+        <div class="sheet-profile">
+          <svg class="radar" viewBox="0 0 160 151" aria-hidden="true" focusable="false">
+  <polygon class="grid-ring" points="80.0,66.6 92.7,75.9 87.9,90.8 72.1,90.8 67.3,75.9"/>
+  <polygon class="grid-ring" points="80.0,53.2 105.5,71.7 95.8,101.7 64.2,101.7 54.5,71.7"/>
+  <polygon class="grid-ring" points="80.0,39.8 118.2,67.6 103.6,112.5 56.4,112.5 41.8,67.6"/>
+  <polygon class="grid-ring" points="80.0,26.4 131.0,63.4 111.5,123.4 48.5,123.4 29.0,63.4"/>
+  <polygon class="grid-ring" points="80.0,13.0 143.7,59.3 119.4,134.2 40.6,134.2 16.3,59.3"/>
+  <path class="grid-spoke" d="M80 80 L80.0 13.0"/>
+  <path class="grid-spoke" d="M80 80 L143.7 59.3"/>
+  <path class="grid-spoke" d="M80 80 L119.4 134.2"/>
+  <path class="grid-spoke" d="M80 80 L40.6 134.2"/>
+  <path class="grid-spoke" d="M80 80 L16.3 59.3"/>
+  <polygon class="profile" points="80.0,39.8 118.2,67.6 111.5,123.4 64.2,101.7 41.8,67.6"/>
+  <circle cx="80.0" cy="39.8" r="2.7"/>
+  <circle cx="118.2" cy="67.6" r="2.7"/>
+  <circle cx="111.5" cy="123.4" r="2.7"/>
+  <circle cx="64.2" cy="101.7" r="2.7"/>
+  <circle cx="41.8" cy="67.6" r="2.7"/>
+</svg>
+          <ul class="chart-key">
+              <li><span data-i18n="ax1_t">Response speed</span><b>3</b></li>
+              <li><span data-i18n="ax2_t">Word access</span><b>3</b></li>
+              <li><span data-i18n="ax3_t">Accuracy</span><b>4</b></li>
+              <li><span data-i18n="ax4_t">Naturalness</span><b>2</b></li>
+              <li><span data-i18n="ax5_t">Listening</span><b>3</b></li>
+          </ul>
+        </div>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap hero-inclusions">
     <div class="hero-card">
-      <h3 data-i18n="herocard_title">What you get</h3>
-      <div class="checkline"><span class="dot">✓</span><span data-i18n="herocard_1">A real conversation with a native Japanese speaker</span></div>
-      <div class="checkline"><span class="dot">✓</span><span data-i18n="herocard_2">Your score on the same 5-point standard every time</span></div>
-      <div class="checkline"><span class="dot">✓</span><span data-i18n="herocard_3">3 of your own sentences: how they land, and an easier way to say them</span></div>
-      <div class="checkline"><span class="dot">✓</span><span data-i18n="herocard_4">A one-month plan, including how to use your AI tools</span></div>
+      <h2 data-i18n="herocard_title">What you get</h2>
+      <div class="checkline"><span class="dot" aria-hidden="true">✓</span><span data-i18n="herocard_1">A real conversation with a native Japanese speaker</span></div>
+      <div class="checkline"><span class="dot" aria-hidden="true">✓</span><span data-i18n="herocard_2">Your score on the same 5-point standard every time</span></div>
+      <div class="checkline"><span class="dot" aria-hidden="true">✓</span><span data-i18n="herocard_3">3 of your own sentences: how they land, and an easier way to say them</span></div>
+      <div class="checkline"><span class="dot" aria-hidden="true">✓</span><span data-i18n="herocard_4">A one-month plan, including how to use your AI tools</span></div>
     </div>
   </div>
 </section>
@@ -678,6 +218,7 @@
         <li data-i18n="rep6"><b>Prompts for your AI tutor</b> — plus the numbers to beat next time</li>
       </ul>
       <div class="sample">
+        <div class="sheet-mast"><span>Sensei Japan</span><b>PDF</b></div>
         <div class="smp-label" data-i18n="smp_label">Sample — fictional student</div>
         <div class="smp-top">
           <div><div class="smp-k" data-i18n="smp_lc">Listener comfort</div><div class="smp-lc">3<small> / 5</small></div></div>
@@ -706,7 +247,7 @@
 <section class="alt" id="about">
   <div class="wrap about-grid">
     <div class="about-photo">
-      <img src="tutor.jpg" alt="Your Japanese tutor" />
+      <img src="assets/tutor-720.webp" srcset="assets/tutor-432.webp 432w, assets/tutor-720.webp 720w" sizes="(max-width: 760px) min(100vw - 40px, 440px), 400px" width="720" height="1280" loading="lazy" decoding="async" alt="Your Japanese tutor" />
     </div>
     <div class="about-body">
       <div class="eyebrow" data-i18n="about_eyebrow">About</div>
@@ -762,14 +303,14 @@
       <h2 data-i18n="faq_title">Common questions</h2>
     </div>
     <div class="faq-list">
-      <div class="faq-item"><strong data-i18n="faq1_q">What level do I need?</strong><p data-i18n="faq1_a">You should be able to say a few sentences about yourself in Japanese. It works best around JLPT N4–N3 (CEFR A2–B1). If you're a complete beginner, it's a bit early — keep going with your apps and come back later.</p></div>
-      <div class="faq-item"><strong data-i18n="faq2_q">Is this an official test?</strong><p data-i18n="faq2_a">No. It's a practical check by a native speaker using a fixed 5-point rubric. The JLPT/CEFR level in the report is an estimate, not an official result.</p></div>
-      <div class="faq-item"><strong data-i18n="faq3_q">Is the score made by AI?</strong><p data-i18n="faq3_a">No. I listen and score you myself, with the same rubric every time.</p></div>
-      <div class="faq-item"><strong data-i18n="faq4_q">What language is the session in?</strong><p data-i18n="faq4_a">We speak Japanese for the tasks. I explain and give feedback in English.</p></div>
-      <div class="faq-item"><strong data-i18n="faq5_q">I get nervous speaking. Is that OK?</strong><p data-i18n="faq5_a">Totally OK. Freezing is one of the things we look at — and it's usually fixable. I keep it relaxed.</p></div>
-      <div class="faq-item"><strong data-i18n="faq6_q">Do you record the session?</strong><p data-i18n="faq6_a">No. The session is not recorded. I take notes while we talk.</p></div>
-      <div class="faq-item"><strong data-i18n="faq7_q">Can I take it again?</strong><p data-i18n="faq7_a">Yes — book it again any time. It's most useful after 1–3 months: you get new questions of the same difficulty and a before/after comparison.</p></div>
-      <div class="faq-item"><strong data-i18n="faq8_q">What if I need to reschedule?</strong><p data-i18n="faq8_a">Reschedule for free with 24 hours' notice. Cancelling less than 24 hours before, or not showing up, counts as taken.</p></div>
+      <details class="faq-item"><summary data-i18n="faq1_q">What level do I need?</summary><p data-i18n="faq1_a">You should be able to say a few sentences about yourself in Japanese. It works best around JLPT N4–N3 (CEFR A2–B1). If you're a complete beginner, it's a bit early — keep going with your apps and come back later.</p></details>
+      <details class="faq-item"><summary data-i18n="faq2_q">Is this an official test?</summary><p data-i18n="faq2_a">No. It's a practical check by a native speaker using a fixed 5-point rubric. The JLPT/CEFR level in the report is an estimate, not an official result.</p></details>
+      <details class="faq-item"><summary data-i18n="faq3_q">Is the score made by AI?</summary><p data-i18n="faq3_a">No. I listen and score you myself, with the same rubric every time.</p></details>
+      <details class="faq-item"><summary data-i18n="faq4_q">What language is the session in?</summary><p data-i18n="faq4_a">We speak Japanese for the tasks. I explain and give feedback in English.</p></details>
+      <details class="faq-item"><summary data-i18n="faq5_q">I get nervous speaking. Is that OK?</summary><p data-i18n="faq5_a">Totally OK. Freezing is one of the things we look at — and it's usually fixable. I keep it relaxed.</p></details>
+      <details class="faq-item"><summary data-i18n="faq6_q">Do you record the session?</summary><p data-i18n="faq6_a">No. The session is not recorded. I take notes while we talk.</p></details>
+      <details class="faq-item"><summary data-i18n="faq7_q">Can I take it again?</summary><p data-i18n="faq7_a">Yes — book it again any time. It's most useful after 1–3 months: you get new questions of the same difficulty and a before/after comparison.</p></details>
+      <details class="faq-item"><summary data-i18n="faq8_q">What if I need to reschedule?</summary><p data-i18n="faq8_a">Reschedule for free with 24 hours' notice. Cancelling less than 24 hours before, or not showing up, counts as taken.</p></details>
     </div>
   </div>
 </section>
@@ -779,8 +320,8 @@
   <div class="wrap contact-grid">
     <div class="contact-side">
       <div class="eyebrow" data-i18n="con_eyebrow">Contact</div>
-      <h2 style="font-size:1.9rem" data-i18n="con_title">Questions before booking?</h2>
-      <p style="color:var(--muted);margin-top:10px" data-i18n="con_body">Not sure if the checkup fits your level? Send a message and I'll reply personally.</p>
+      <h2 data-i18n="con_title">Questions before booking?</h2>
+      <p data-i18n="con_body">Not sure if the checkup fits your level? Send a message and I'll reply personally.</p>
       <h3 data-i18n="con_email_l">Email</h3>
       <p><a href="mailto:senseijapan.jissen@gmail.com">senseijapan.jissen@gmail.com</a></p>
       <h3 data-i18n="con_resp_l">Response time</h3>
@@ -801,15 +342,17 @@
         <label data-i18n="f_msg">Message</label>
         <textarea name="message" data-i18n-ph="f_msg_ph" placeholder="Your question — and your level, if you know it..."></textarea>
       </div>
-      <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center" data-i18n="f_send">Send message</button>
+      <button type="submit" class="btn btn-primary" data-i18n="f_send">Send message</button>
       <p class="note" data-i18n="f_privacy" style="margin-top:14px">By sending, you agree to our <a href="/privacy/">Privacy Policy</a> (messages are delivered via Formspree, USA).</p>
     </form>
   </div>
 </section>
 
+</main>
+<a class="mobile-book btn btn-primary buy" href="#pricing" hidden data-i18n="pr_btn">Book &amp; pay — $50</a>
 <footer>
   <div class="foot">
-    <a href="#top" class="brand"><img class="mark" src="assets/logo.png" width="40" height="40" alt="Sensei Japan" /><span>Sensei Japan</span></a>
+    <a href="#top" class="brand"><img class="mark" src="assets/logo.svg" width="40" height="40" alt="" /><span>Sensei Japan</span></a>
     <div>
       <a href="#how" data-i18n="nav_how">How it works</a>
       <a href="#report" data-i18n="nav_report">The report</a>
@@ -819,12 +362,15 @@
       <a href="/privacy/" data-i18n="foot_privacy">Privacy</a>
     </div>
   </div>
-  <div class="foot" style="margin-top:18px;opacity:.6;font-size:.82rem">© <span id="year"></span> Sensei Japan. <span data-i18n="foot_tag">Japanese Speaking Checkup.</span></div>
+  <div class="foot copyright">© <span id="year"></span> Sensei Japan. <span data-i18n="foot_tag">Japanese Speaking Checkup.</span></div>
 </footer>
 
 <script>
 const I18N = {
   en:{
+    stat2_pdf:"PDF report",
+    lang_label:"Language",
+    menu_label:"Menu",
     about_eyebrow:"About",
     about_title:'Hi, I\'m your Japanese tutor.',
     about_p1:"I'm a native Japanese speaker who fell for languages by traveling. I know the feeling of standing in a new city, umbrella in hand, trying to read every sign around you — that mix of excitement and \"where do I even start?\" My job is to turn that feeling into confidence.",
@@ -992,6 +538,9 @@ const I18N = {
     foot_tag:"Japanese Speaking Checkup.",
   },
   ja:{
+    stat2_pdf:"以内にPDFをお届け",
+    lang_label:"言語",
+    menu_label:"メニュー",
     about_eyebrow:"講師について",
     about_title:"こんにちは、日本語講師です。",
     about_p1:"旅を通じて言語に恋した、日本語ネイティブです。知らない街で傘を片手に、まわりの看板を全部読もうとする——あのワクワクと「どこから始めよう？」が入り混じった感覚を、私はよく知っています。その気持ちを自信に変えるのが私の仕事です。",
@@ -1159,6 +708,9 @@ const I18N = {
     foot_tag:"日本語スピーキング・チェックアップ。",
   },
   ko:{
+    stat2_pdf:"이내 PDF 제공",
+    lang_label:"언어",
+    menu_label:"메뉴",
     about_eyebrow:"소개",
     about_title:"안녕하세요, 일본어 강사입니다.",
     about_p1:'저는 여행을 통해 언어에 빠진 일본어 원어민입니다. 낯선 도시에서 우산을 들고 주변의 모든 간판을 읽으려 애쓰던 그 기분 — 설렘과 \'뭐부터 시작하지?\'가 뒤섞인 그 느낌을 잘 압니다. 그 기분을 자신감으로 바꿔드리는 게 제 일이에요.',
@@ -1326,6 +878,9 @@ const I18N = {
     foot_tag:"일본어 스피킹 체크업.",
   },
   es:{
+    stat2_pdf:"informe en PDF",
+    lang_label:"Idioma",
+    menu_label:"Menú",
     about_eyebrow:"Sobre mí",
     about_title:"Hola, soy tu profesor de japonés.",
     about_p1:"Soy hablante nativo de japonés que se enamoró de los idiomas viajando. Conozco la sensación de estar en una ciudad nueva, paraguas en mano, intentando leer cada letrero — esa mezcla de emoción y \"¿por dónde empiezo?\". Mi trabajo es convertir esa sensación en confianza.",
@@ -1493,6 +1048,9 @@ const I18N = {
     foot_tag:"Chequeo de japonés hablado.",
   },
   fr:{
+    stat2_pdf:"rapport PDF",
+    lang_label:"Langue",
+    menu_label:"Menu",
     about_eyebrow:"À propos",
     about_title:"Bonjour, je suis ton professeur de japonais.",
     about_p1:"Je suis un locuteur natif japonais tombé amoureux des langues en voyageant. Je connais ce sentiment : être dans une ville inconnue, parapluie à la main, à essayer de lire chaque panneau — ce mélange d'excitation et de \"par où commencer ?\". Mon rôle est de transformer ce sentiment en confiance.",
@@ -1677,29 +1235,82 @@ function applyLang(lang){
     const key = el.getAttribute('data-i18n-ph');
     if(dict[key]!==undefined) el.setAttribute('placeholder', dict[key]);
   });
-  document.querySelectorAll('#lang button').forEach(b=>{
-    b.classList.toggle('active', b.dataset.lang===lang);
-  });
+  const picker = document.getElementById('lang');
+  picker.value = lang;
+  picker.setAttribute('aria-label', dict.lang_label);
+  document.getElementById('navtoggle').setAttribute('aria-label', dict.menu_label);
 }
 
-document.querySelectorAll('#lang button').forEach(btn=>{
-  btn.addEventListener('click',()=>applyLang(btn.dataset.lang));
+const picker = document.getElementById('lang');
+const url = new URL(location.href);
+const supported = (language) => Object.hasOwn(I18N, language);
+let saved;
+try { saved = localStorage.getItem('checkup.lang'); } catch {}
+const preferred = (navigator.languages || [navigator.language]).map(code => code.toLowerCase().split('-')[0]);
+const initial = [url.searchParams.get('lang'), saved, ...preferred].find(supported) || 'en';
+applyLang(initial);
+function remember(language) {
+  try { localStorage.setItem('checkup.lang', language); } catch {}
+}
+if (supported(url.searchParams.get('lang'))) remember(initial);
+picker.addEventListener('change', () => {
+  applyLang(picker.value);
+  remember(picker.value);
+  const current = new URL(location.href);
+  current.searchParams.set('lang', picker.value);
+  history.replaceState(null, '', current);
 });
 
-document.getElementById('navtoggle').addEventListener('click',()=>{
-  document.getElementById('nav').classList.toggle('open');
+const toggle = document.getElementById('navtoggle');
+const nav = document.getElementById('nav');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', String(open));
+}
+toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) setMenu(false);
 });
-document.querySelectorAll('.navlinks a').forEach(a=>{
-  a.addEventListener('click',()=>document.getElementById('nav').classList.remove('open'));
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && nav.classList.contains('open')) {
+    setMenu(false);
+    toggle.focus();
+  }
 });
+document.addEventListener('click', event => {
+  if (!nav.contains(event.target)) setMenu(false);
+});
+matchMedia('(min-width: 861px)').addEventListener('change', () => setMenu(false));
 
-// Stripe Payment Link for the $50 Speaking Checkup (https://buy.stripe.com/...).
-// Empty = not on sale yet: the buttons go to the contact form instead.
+const floatingBook = document.querySelector('.mobile-book');
+const heroBook = document.querySelector('.hero .buy');
+const destinations = ['pricing', 'contact'].map(id => document.getElementById(id));
+function updateFloatingBook() {
+  const overlaps = destinations.some(section => {
+    const rect = section.getBoundingClientRect();
+    return rect.top < innerHeight && rect.bottom > 0;
+  });
+  floatingBook.hidden = overlaps || heroBook.getBoundingClientRect().bottom > nav.offsetHeight;
+}
+const observer = new IntersectionObserver(updateFloatingBook, { threshold: [0, 1] });
+[heroBook, ...destinations].forEach(el => observer.observe(el));
+addEventListener('resize', updateFloatingBook);
+updateFloatingBook();
+
+// Set the Stripe Payment Link when sales open. Empty uses the in-page booking path.
 const CHECKOUT_URL = "";
-if(CHECKOUT_URL){ document.querySelectorAll('a.buy').forEach(a=>{ a.href = CHECKOUT_URL; }); }
+if (CHECKOUT_URL) document.querySelectorAll('a.buy').forEach(link => link.href = CHECKOUT_URL);
 
+const faq = Array.from(document.querySelectorAll('.faq-item'), item => ({
+  '@type': 'Question',
+  name: I18N.en[item.querySelector('summary').dataset.i18n],
+  acceptedAnswer: { '@type': 'Answer', text: I18N.en[item.querySelector('p').dataset.i18n] }
+}));
+const schema = document.createElement('script');
+schema.type = 'application/ld+json';
+schema.textContent = JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: faq });
+document.head.append(schema);
 document.getElementById('year').textContent = new Date().getFullYear();
-applyLang('en');
 </script>
 </body>
 </html>
