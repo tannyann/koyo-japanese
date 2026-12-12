@@ -52,7 +52,7 @@
         <div class="stat"><b>US$50</b><span data-i18n="stat3">one-time, no subscription</span></div>
       </div>
       <div class="cta">
-        <a href="#pricing" class="btn btn-primary buy" data-i18n="pr_btn">Book &amp; pay — $50</a>
+        <a href="#pricing" class="btn btn-primary buy" data-i18n="pr_btn">Book your checkup — $50</a>
         <a href="#report" class="btn btn-ghost" data-i18n="hero_cta2">See what's in the report</a>
       </div>
       <p class="lead" data-i18n="hero_lead">You've studied with apps and AI, but you're not sure how you'd do in a real conversation. Talk with me for 45 minutes. Within 24 hours you get a written report: your score on a 5-point standard, why you get stuck, and exactly what to practice this month.</p>
@@ -171,7 +171,7 @@
       <h2 data-i18n="how_title">Three steps. About an hour of your time.</h2>
     </div>
     <div class="book-steps">
-      <div class="book-step"><div class="num">01</div><b data-i18n="how1_t">Book & pay</b><span data-i18n="how1_d">$50 through Stripe, then a 3-minute form with your goals and a few times that work for you</span></div>
+      <div class="book-step"><div class="num">01</div><b data-i18n="how1_t">Send a booking request</b><span data-i18n="how1_d">Tell me your level and a few times that work for you. Within 24 hours I email you a time and a payment link ($50). Paying confirms your booking.</span></div>
       <div class="book-step"><div class="num">02</div><b data-i18n="how2_t">Talk for 45 minutes</b><span data-i18n="how2_d">Live on Zoom or Google Meet — relaxed, but structured</span></div>
       <div class="book-step"><div class="num">03</div><b data-i18n="how3_t">Get your report</b><span data-i18n="how3_d">A PDF by email within 24 hours</span></div>
     </div>
@@ -284,11 +284,11 @@
           <li data-i18n="pr_d">Ready-to-use prompts for your AI tutor</li>
           <li data-i18n="pr_e">Come back later to compare — new questions, same difficulty</li>
         </ul>
-        <a href="#contact" class="btn btn-primary buy" data-i18n="pr_btn">Book & pay — $50</a>
-        <p class="pr-terms" data-i18n="pr_terms">Secure payment by Stripe. By paying, you agree to the <a href="/legal/">terms</a>.</p>
+        <a href="#contact" class="btn btn-primary buy" data-i18n="pr_btn">Book your checkup — $50</a>
+        <p class="pr-terms" data-i18n="pr_terms">You pay by card through a secure Stripe link I send by email. By paying, you agree to the <a href="/legal/">terms</a>.</p>
       </div>
     </div>
-    <p class="note" data-i18n="pri_pay">After paying, you'll go to a short form (3–4 minutes) to tell me your goals and a few times that work for you. I'll confirm your time by email within 24 hours.</p>
+    <p class="note" data-i18n="pri_pay">Send the form below with a few times that work for you. Within 24 hours I'll email you a time and a payment link. Your booking is confirmed when you pay — then a short form (3–4 minutes) helps me prepare your session.</p>
     <p class="note" data-i18n="pri_refund">Reschedule for free with 24 hours' notice. If we can't find a time that works for you within 14 days of payment, you get a full refund.</p>
     <p class="note" data-i18n="pri_after">Want to keep studying with me afterwards? Just reply to your report email.</p>
   </div>
@@ -319,8 +319,8 @@
   <div class="wrap contact-grid">
     <div class="contact-side">
       <div class="eyebrow" data-i18n="con_eyebrow">Contact</div>
-      <h2 data-i18n="con_title">Questions before booking?</h2>
-      <p data-i18n="con_body">Not sure if the checkup fits your level? Send a message and I'll reply personally.</p>
+      <h2 data-i18n="con_title">Book your checkup</h2>
+      <p data-i18n="con_body">Send your level and a few times that work for you (with your time zone). I'll reply personally within 24 hours with a time and a payment link. Questions are welcome too.</p>
       <h3 data-i18n="con_email_l">Email</h3>
       <p><a href="mailto:senseijapan.jissen@gmail.com">senseijapan.jissen@gmail.com</a></p>
       <h3 data-i18n="con_resp_l">Response time</h3>
@@ -328,7 +328,7 @@
     </div>
     <form id="contactForm" action="https://formspree.io/f/mlgqrrbd" method="POST">
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
-      <input type="hidden" name="_subject" value="Sensei Japan: question about the Speaking Checkup" />
+      <input type="hidden" name="_subject" value="Sensei Japan: Speaking Checkup booking request" />
       <div class="field">
         <label for="contact-name" data-i18n="f_name">Your name</label>
         <input type="text" id="contact-name" name="name" autocomplete="name" required />
@@ -339,7 +339,7 @@
       </div>
       <div class="field">
         <label for="contact-message" data-i18n="f_msg">Message</label>
-        <textarea id="contact-message" name="message" required data-i18n-ph="f_msg_ph" placeholder="Your question — and your level, if you know it..."></textarea>
+        <textarea id="contact-message" name="message" required data-i18n-ph="f_msg_ph" placeholder="Your level (if you know it), a few days and times that work for you, your time zone — and any questions..."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" data-i18n="f_send">Send message</button>
       <p class="form-status" role="status" aria-atomic="true"></p>
@@ -349,7 +349,7 @@
 </section>
 
 </main>
-<a class="mobile-book btn btn-primary buy" href="#pricing" hidden data-i18n="pr_btn">Book &amp; pay — $50</a>
+<a class="mobile-book btn btn-primary buy" href="#pricing" hidden data-i18n="pr_btn">Book your checkup — $50</a>
 <footer>
   <div class="foot">
     <a href="#top" class="brand"><img class="mark" src="assets/logo.svg" width="40" height="40" alt="" /><span>Sensei Japan</span></a>
@@ -441,8 +441,8 @@ const I18N = {
     why3_p:"Fewer things to fix, in the right order — plus exact prompts so your AI practice targets your weak spot.",
     how_eyebrow:"How it works",
     how_title:"Three steps. About an hour of your time.",
-    how1_t:"Book & pay",
-    how1_d:"$50 through Stripe, then a 3-minute form with your goals and a few times that work for you",
+    how1_t:"Send a booking request",
+    how1_d:"Tell me your level and a few times that work for you. Within 24 hours I email you a time and a payment link ($50). Paying confirms your booking.",
     how2_t:"Talk for 45 minutes",
     how2_d:"Live on Zoom or Google Meet — relaxed, but structured",
     how3_t:"Get your report",
@@ -514,9 +514,9 @@ const I18N = {
     pr_c:"Your stuck type + a one-month plan",
     pr_d:"Ready-to-use prompts for your AI tutor",
     pr_e:"Come back later to compare — new questions, same difficulty",
-    pr_btn:"Book & pay — $50",
-    pr_terms:"Secure payment by Stripe. By paying, you agree to the <a href=\"/legal/\">terms</a>.",
-    pri_pay:"After paying, you'll go to a short form (3–4 minutes) to tell me your goals and a few times that work for you. I'll confirm your time by email within 24 hours.",
+    pr_btn:"Book your checkup — $50",
+    pr_terms:"You pay by card through a secure Stripe link I send by email. By paying, you agree to the <a href=\"/legal/\">terms</a>.",
+    pri_pay:"Send the form below with a few times that work for you. Within 24 hours I'll email you a time and a payment link. Your booking is confirmed when you pay — then a short form (3–4 minutes) helps me prepare your session.",
     pri_refund:"Reschedule for free with 24 hours' notice. If we can't find a time that works for you within 14 days of payment, you get a full refund.",
     pri_after:"Want to keep studying with me afterwards? Just reply to your report email.",
     faq_title:"Common questions",
@@ -537,9 +537,9 @@ const I18N = {
     faq8_q:"What if I need to reschedule?",
     faq8_a:"Reschedule for free with 24 hours' notice. Cancelling less than 24 hours before, or not showing up, counts as taken.",
     con_eyebrow:"Contact",
-    con_title:"Questions before booking?",
-    con_body:"Not sure if the checkup fits your level? Send a message and I'll reply personally.",
-    f_msg_ph:"Your question — and your level, if you know it...",
+    con_title:"Book your checkup",
+    con_body:"Send your level and a few times that work for you (with your time zone). I'll reply personally within 24 hours with a time and a payment link. Questions are welcome too.",
+    f_msg_ph:"Your level (if you know it), a few days and times that work for you, your time zone — and any questions...",
     foot_tag:"Japanese Speaking Checkup.",
   },
   ja:{
@@ -615,8 +615,8 @@ const I18N = {
     why3_p:"直すことを絞って、正しい順番に。AI の練習が弱いところに当たるよう、そのまま使える頼み方も付けます。",
     how_eyebrow:"流れ",
     how_title:"3ステップ。かかる時間は1時間ほど。",
-    how1_t:"申し込み・支払い",
-    how1_d:"Stripe で $50 をお支払いのあと、目標とご都合のいい時間を3分のフォームで教えてください",
+    how1_t:"申し込みフォームを送る",
+    how1_d:"レベルとご都合のいい時間をいくつか送ってください。24時間以内に、日時と支払いリンク($50)をメールでお送りします。お支払いで予約が確定します。",
     how2_t:"45分話す",
     how2_d:"Zoom か Google Meet で。リラックスして、でも決まった流れで",
     how3_t:"レポートを受け取る",
@@ -688,9 +688,9 @@ const I18N = {
     pr_c:"詰まりタイプと1か月の計画",
     pr_d:"そのまま使える AI への頼み方",
     pr_e:"また受けると比べられます(新しい問題・同じ難しさ)",
-    pr_btn:"申し込んで支払う — $50",
-    pr_terms:"お支払いは Stripe で安全に行えます。お支払いをもって<a href=\"/legal/\">取引条件</a>に同意したものとします。",
-    pri_pay:"お支払いのあと、短いフォーム(3〜4分)に進みます。目標と、ご都合のいい時間をいくつか教えてください。24時間以内にメールで日時をご連絡します。",
+    pr_btn:"チェックアップを申し込む — $50",
+    pr_terms:"お支払いは、メールでお送りする Stripe のリンクから安全に行えます。お支払いをもって<a href=\"/legal/\">取引条件</a>に同意したものとします。",
+    pri_pay:"下のフォームから、ご都合のいい時間をいくつか送ってください。24時間以内に、日時と支払いリンクをメールでお送りします。お支払いで予約が確定し、そのあと短いフォーム(3〜4分)で準備のための質問にお答えいただきます。",
     pri_refund:"24時間前までのご連絡で、日時を無料で変更できます。お支払いから14日以内に都合の合う日時が見つからない場合は、全額を返金します。",
     pri_after:"そのあとも一緒に勉強したい方は、レポートのメールに返信してください。",
     faq_title:"よくある質問",
@@ -711,9 +711,9 @@ const I18N = {
     faq8_q:"日時を変えたいときは？",
     faq8_a:"24時間前までのご連絡なら、無料で変更できます。24時間を切ってからのキャンセルや、連絡のない欠席は、受講済みになります。",
     con_eyebrow:"お問い合わせ",
-    con_title:"申し込む前に聞きたいことは？",
-    con_body:"自分のレベルに合うか迷ったら、メッセージを送ってください。私が直接お返事します。",
-    f_msg_ph:"ご質問と、分かればレベルも教えてください…",
+    con_title:"チェックアップを申し込む",
+    con_body:"レベルと、ご都合のいい時間をいくつか(お住まいの地域の時間帯も)送ってください。24時間以内に、日時と支払いリンクを添えて私が直接お返事します。ご質問だけでも大丈夫です。",
+    f_msg_ph:"レベル(分かれば)、ご都合のいい日時をいくつか、お住まいの地域の時間帯、ご質問など…",
     foot_tag:"日本語スピーキング・チェックアップ。",
   },
   ko:{
@@ -789,8 +789,8 @@ const I18N = {
     why3_p:"고칠 것은 줄이고, 올바른 순서로. AI 연습이 약점을 겨냥하도록 바로 쓸 수 있는 프롬프트도 드려요.",
     how_eyebrow:"진행 방식",
     how_title:"3단계. 걸리는 시간은 1시간 정도.",
-    how1_t:"신청·결제",
-    how1_d:"Stripe로 $50를 결제한 뒤, 목표와 가능한 시간을 3분짜리 폼으로 알려 주세요",
+    how1_t:"신청 폼 보내기",
+    how1_d:"수준과 가능한 시간을 몇 개 보내 주세요. 24시간 안에 일정과 결제 링크($50)를 이메일로 보내 드려요. 결제하면 예약이 확정돼요.",
     how2_t:"45분 대화",
     how2_d:"Zoom이나 Google Meet로. 편하게, 하지만 정해진 흐름대로",
     how3_t:"리포트 받기",
@@ -862,9 +862,9 @@ const I18N = {
     pr_c:"막힘 유형 + 한 달 계획",
     pr_d:"바로 쓸 수 있는 AI 튜터용 프롬프트",
     pr_e:"다시 받으면 비교할 수 있어요(새 문제·같은 난이도)",
-    pr_btn:"신청하고 결제하기 — $50",
-    pr_terms:"결제는 Stripe로 안전하게 진행돼요. 결제하면 <a href=\"/legal/\">거래 조건</a>에 동의한 것으로 봐요.",
-    pri_pay:"결제 후에는 짧은 폼(3~4분)으로 이동해요. 목표와 가능한 시간을 몇 개 알려 주세요. 24시간 안에 이메일로 일정을 확정해 드려요.",
+    pr_btn:"체크업 신청하기 — $50",
+    pr_terms:"결제는 이메일로 보내 드리는 Stripe 링크로 안전하게 진행돼요. 결제하면 <a href=\"/legal/\">거래 조건</a>에 동의한 것으로 봐요.",
+    pri_pay:"아래 폼으로 가능한 시간을 몇 개 보내 주세요. 24시간 안에 일정과 결제 링크를 이메일로 보내 드려요. 결제하면 예약이 확정되고, 그다음 짧은 폼(3~4분)에 답해 주시면 세션을 준비할게요.",
     pri_refund:"24시간 전까지 연락 주시면 일정을 무료로 바꿀 수 있어요. 결제 후 14일 안에 맞는 시간을 찾지 못하면 전액 환불해 드려요.",
     pri_after:"그 후에도 함께 공부하고 싶다면, 리포트 이메일에 답장해 주세요.",
     faq_title:"자주 묻는 질문",
@@ -885,9 +885,9 @@ const I18N = {
     faq8_q:"일정을 바꾸고 싶으면요?",
     faq8_a:"24시간 전까지 연락 주시면 무료로 바꿀 수 있어요. 24시간 이내 취소나 연락 없는 불참은 수강한 것으로 처리돼요.",
     con_eyebrow:"문의",
-    con_title:"신청 전에 궁금한 점이 있나요?",
-    con_body:"내 수준에 맞을지 고민된다면 메시지를 보내 주세요. 제가 직접 답장해요.",
-    f_msg_ph:"질문과, 알고 있다면 수준도 알려 주세요…",
+    con_title:"체크업 신청하기",
+    con_body:"수준과 가능한 시간을 몇 개(사는 곳의 시간대도) 보내 주세요. 24시간 안에 일정과 결제 링크를 담아 제가 직접 답장해요. 질문만 보내도 괜찮아요.",
+    f_msg_ph:"수준(알고 있다면), 가능한 날짜와 시간 몇 개, 사는 곳의 시간대, 궁금한 점 등…",
     foot_tag:"일본어 스피킹 체크업.",
   },
   es:{
@@ -963,8 +963,8 @@ const I18N = {
     why3_p:"Menos cosas que corregir, en el orden correcto, y prompts exactos para que tu práctica con IA apunte a tu punto débil.",
     how_eyebrow:"Cómo funciona",
     how_title:"Tres pasos. Más o menos una hora de tu tiempo.",
-    how1_t:"Reserva y paga",
-    how1_d:"50 $ con Stripe y luego un formulario de 3 minutos con tus objetivos y algunos horarios que te vengan bien",
+    how1_t:"Envía tu solicitud",
+    how1_d:"Cuéntame tu nivel y algunos horarios que te vengan bien. En 24 horas te envío por email una hora y un enlace de pago (50 $). Tu reserva se confirma al pagar.",
     how2_t:"Habla 45 minutos",
     how2_d:"En directo por Zoom o Google Meet: relajado, pero con estructura",
     how3_t:"Recibe tu informe",
@@ -1036,9 +1036,9 @@ const I18N = {
     pr_c:"Tu tipo de bloqueo + un plan de un mes",
     pr_d:"Prompts listos para tu tutor de IA",
     pr_e:"Vuelve más tarde para comparar: preguntas nuevas, misma dificultad",
-    pr_btn:"Reservar y pagar — 50 $",
-    pr_terms:"Pago seguro con Stripe. Al pagar, aceptas las <a href=\"/legal/\">condiciones</a>.",
-    pri_pay:"Después de pagar, irás a un formulario corto (3–4 minutos) para contarme tus objetivos y algunos horarios que te vengan bien. Te confirmo la hora por email en 24 horas.",
+    pr_btn:"Reserva tu chequeo — 50 $",
+    pr_terms:"Pagas de forma segura con un enlace de Stripe que te envío por email. Al pagar, aceptas las <a href=\"/legal/\">condiciones</a>.",
+    pri_pay:"Envía el formulario de abajo con algunos horarios que te vengan bien. En 24 horas te envío por email una hora y un enlace de pago. Tu reserva se confirma al pagar; después, un formulario corto (3–4 minutos) me ayuda a preparar tu sesión.",
     pri_refund:"Cambia la fecha gratis avisando con 24 horas. Si en 14 días desde el pago no encontramos un horario que te sirva, te devolvemos todo.",
     pri_after:"¿Quieres seguir estudiando conmigo después? Solo responde al email del informe.",
     faq_title:"Preguntas frecuentes",
@@ -1059,9 +1059,9 @@ const I18N = {
     faq8_q:"¿Y si necesito cambiar la fecha?",
     faq8_a:"Cámbiala gratis avisando con 24 horas. Cancelar con menos de 24 horas o no presentarte cuenta como realizada.",
     con_eyebrow:"Contacto",
-    con_title:"¿Dudas antes de reservar?",
-    con_body:"¿No sabes si el chequeo encaja con tu nivel? Escríbeme y te respondo personalmente.",
-    f_msg_ph:"Tu pregunta y, si lo sabes, tu nivel...",
+    con_title:"Reserva tu chequeo",
+    con_body:"Envíame tu nivel y algunos horarios que te vengan bien (con tu zona horaria). Te respondo personalmente en 24 horas con una hora y un enlace de pago. También puedes escribirme solo para preguntar.",
+    f_msg_ph:"Tu nivel (si lo sabes), algunos días y horas que te vengan bien, tu zona horaria y tus preguntas...",
     foot_tag:"Chequeo de japonés hablado.",
   },
   fr:{
@@ -1137,8 +1137,8 @@ const I18N = {
     why3_p:"Moins de choses à corriger, dans le bon ordre, et des prompts précis pour que ta pratique avec l'IA vise ton point faible.",
     how_eyebrow:"Comment ça marche",
     how_title:"Trois étapes. Environ une heure de ton temps.",
-    how1_t:"Réserve et paie",
-    how1_d:"50 $ via Stripe, puis un formulaire de 3 minutes avec tes objectifs et quelques créneaux qui te conviennent",
+    how1_t:"Envoie ta demande",
+    how1_d:"Indique-moi ton niveau et quelques créneaux qui te conviennent. Sous 24 h, je t'envoie par e-mail un horaire et un lien de paiement (50 $). Ta réservation est confirmée quand tu paies.",
     how2_t:"Parle 45 minutes",
     how2_d:"En direct sur Zoom ou Google Meet : détendu, mais structuré",
     how3_t:"Reçois ton rapport",
@@ -1210,9 +1210,9 @@ const I18N = {
     pr_c:"Ton type de blocage + un plan sur un mois",
     pr_d:"Des prompts prêts à l'emploi pour ton tuteur IA",
     pr_e:"Reviens plus tard pour comparer : nouvelles questions, même difficulté",
-    pr_btn:"Réserver et payer — 50 $",
-    pr_terms:"Paiement sécurisé par Stripe. En payant, tu acceptes les <a href=\"/legal/\">conditions</a>.",
-    pri_pay:"Après le paiement, tu arrives sur un court formulaire (3–4 minutes) pour m'indiquer tes objectifs et quelques créneaux qui te conviennent. Je te confirme l'horaire par e-mail sous 24 h.",
+    pr_btn:"Réserver mon bilan — 50 $",
+    pr_terms:"Tu paies en toute sécurité via un lien Stripe que je t'envoie par e-mail. En payant, tu acceptes les <a href=\"/legal/\">conditions</a>.",
+    pri_pay:"Envoie le formulaire ci-dessous avec quelques créneaux qui te conviennent. Sous 24 h, je t'envoie par e-mail un horaire et un lien de paiement. Ta réservation est confirmée quand tu paies ; ensuite, un court formulaire (3–4 minutes) m'aide à préparer ta séance.",
     pri_refund:"Changement de créneau gratuit si tu préviens 24 h avant. Si on ne trouve pas d'horaire qui te convient dans les 14 jours après le paiement, tu es remboursé intégralement.",
     pri_after:"Tu veux continuer à étudier avec moi ensuite ? Réponds simplement à l'e-mail du rapport.",
     faq_title:"Questions fréquentes",
@@ -1233,9 +1233,9 @@ const I18N = {
     faq8_q:"Et si je dois changer de créneau ?",
     faq8_a:"Changement gratuit si tu préviens 24 h avant. Une annulation tardive ou une absence sans prévenir compte comme effectuée.",
     con_eyebrow:"Contact",
-    con_title:"Des questions avant de réserver ?",
-    con_body:"Tu ne sais pas si le bilan correspond à ton niveau ? Écris-moi, je te réponds personnellement.",
-    f_msg_ph:"Ta question et, si tu le connais, ton niveau...",
+    con_title:"Réserve ton bilan",
+    con_body:"Envoie-moi ton niveau et quelques créneaux qui te conviennent (avec ton fuseau horaire). Je te réponds personnellement sous 24 h avec un horaire et un lien de paiement. Tu peux aussi m'écrire juste pour poser une question.",
+    f_msg_ph:"Ton niveau (si tu le connais), quelques jours et horaires qui te conviennent, ton fuseau horaire et tes questions...",
     foot_tag:"Bilan d'oral en japonais.",
   }
 };
