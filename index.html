@@ -331,18 +331,19 @@
       <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" style="display:none">
       <input type="hidden" name="_subject" value="Sensei Japan: question about the Speaking Checkup" />
       <div class="field">
-        <label data-i18n="f_name">Your name</label>
-        <input type="text" name="name" required />
+        <label for="contact-name" data-i18n="f_name">Your name</label>
+        <input type="text" id="contact-name" name="name" autocomplete="name" required />
       </div>
       <div class="field">
-        <label data-i18n="f_email">Email</label>
-        <input type="email" name="email" required />
+        <label for="contact-email" data-i18n="f_email">Email</label>
+        <input type="email" id="contact-email" name="email" autocomplete="email" required />
       </div>
       <div class="field">
-        <label data-i18n="f_msg">Message</label>
-        <textarea name="message" data-i18n-ph="f_msg_ph" placeholder="Your question — and your level, if you know it..."></textarea>
+        <label for="contact-message" data-i18n="f_msg">Message</label>
+        <textarea id="contact-message" name="message" required data-i18n-ph="f_msg_ph" placeholder="Your question — and your level, if you know it..."></textarea>
       </div>
       <button type="submit" class="btn btn-primary" data-i18n="f_send">Send message</button>
+      <p class="form-status" role="status" aria-atomic="true"></p>
       <p class="note" data-i18n="f_privacy" style="margin-top:14px">By sending, you agree to our <a href="/privacy/">Privacy Policy</a> (messages are delivered via Formspree, USA).</p>
     </form>
   </div>
@@ -365,9 +366,13 @@
   <div class="foot copyright">© <span id="year"></span> Sensei Japan. <span data-i18n="foot_tag">Japanese Speaking Checkup.</span></div>
 </footer>
 
+<script src="assets/checkup-form.js"></script>
 <script>
 const I18N = {
   en:{
+    f_sending:"Sending…",
+    f_success:"Message sent. I’ll reply by email.",
+    f_error:"Your message could not be sent. Please try again or email me.",
     stat2_pdf:"PDF report",
     lang_label:"Language",
     menu_label:"Menu",
@@ -538,6 +543,9 @@ const I18N = {
     foot_tag:"Japanese Speaking Checkup.",
   },
   ja:{
+    f_sending:"送信中…",
+    f_success:"メッセージを受け付けました。メールで返信します。",
+    f_error:"送信できませんでした。もう一度試すか、メールでご連絡ください。",
     stat2_pdf:"以内にPDFをお届け",
     lang_label:"言語",
     menu_label:"メニュー",
@@ -708,6 +716,9 @@ const I18N = {
     foot_tag:"日本語スピーキング・チェックアップ。",
   },
   ko:{
+    f_sending:"전송 중…",
+    f_success:"메시지가 전송되었습니다. 이메일로 답변드리겠습니다.",
+    f_error:"메시지를 보내지 못했습니다. 다시 시도하거나 이메일로 연락해 주세요.",
     stat2_pdf:"이내 PDF 제공",
     lang_label:"언어",
     menu_label:"메뉴",
@@ -878,6 +889,9 @@ const I18N = {
     foot_tag:"일본어 스피킹 체크업.",
   },
   es:{
+    f_sending:"Enviando…",
+    f_success:"Mensaje enviado. Te responderé por correo.",
+    f_error:"No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.",
     stat2_pdf:"informe en PDF",
     lang_label:"Idioma",
     menu_label:"Menú",
@@ -1048,6 +1062,9 @@ const I18N = {
     foot_tag:"Chequeo de japonés hablado.",
   },
   fr:{
+    f_sending:"Envoi en cours…",
+    f_success:"Message envoyé. Je vous répondrai par e-mail.",
+    f_error:"L’envoi a échoué. Réessayez ou contactez-moi par e-mail.",
     stat2_pdf:"rapport PDF",
     lang_label:"Langue",
     menu_label:"Menu",
@@ -1241,6 +1258,10 @@ function applyLang(lang){
   document.getElementById('navtoggle').setAttribute('aria-label', dict.menu_label);
 }
 
+const updateMessage = enableForm(document.getElementById('contactForm'), () => {
+  const dict = I18N[document.documentElement.lang];
+  return { sending: dict.f_sending, success: dict.f_success, error: dict.f_error };
+});
 const picker = document.getElementById('lang');
 const url = new URL(location.href);
 const supported = (language) => Object.hasOwn(I18N, language);
@@ -1255,6 +1276,7 @@ function remember(language) {
 if (supported(url.searchParams.get('lang'))) remember(initial);
 picker.addEventListener('change', () => {
   applyLang(picker.value);
+  updateMessage();
   remember(picker.value);
   const current = new URL(location.href);
   current.searchParams.set('lang', picker.value);

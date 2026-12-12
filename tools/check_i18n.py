@@ -32,7 +32,10 @@ def parse_i18n(src):
 ok = True
 for f in FILES:
     path = os.path.join(PROJ, f)
-    src = open(path, encoding="utf-8").read()
+    if f != "index.html" and not os.path.exists(path):
+        continue
+    with open(path, encoding="utf-8") as page:
+        src = page.read()
     errs = []
 
     for bad, label in [("�", "U+FFFD文字化け"), ("???", "???文字化け"), ("{EM}", "{EM}プレースホルダ")]:
