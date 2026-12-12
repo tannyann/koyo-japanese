@@ -10,9 +10,8 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
 <meta property="og:image" content="https://www.koyojapans.com/assets/logo.png" />
 <meta property="og:type" content="website" />
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet" />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/cormorantgaramond-normal.woff2" crossorigin />
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dmsans-normal.woff2" crossorigin />
 <link rel="stylesheet" href="assets/checkup.css" />
 </head>
 <body>
@@ -48,7 +47,7 @@
       <div class="eyebrow" data-i18n="hero_eyebrow">Japanese Speaking Checkup</div>
       <h1 data-i18n="hero_title">How does your Japanese <span class="accent">really sound</span> to a Japanese person?</h1>
       <div class="stats">
-        <div class="stat"><b>45</b><span data-i18n="stat1">min of live conversation</span></div>
+        <div class="stat"><b>45</b><span data-i18n="stat_online">min · online conversation</span></div>
         <div class="stat"><b data-i18n="stat2_b">24h</b><span data-i18n="stat2_pdf">PDF report</span></div>
         <div class="stat"><b>US$50</b><span data-i18n="stat3">one-time, no subscription</span></div>
       </div>
@@ -370,6 +369,7 @@
 <script>
 const I18N = {
   en:{
+    stat_online:"min · online conversation",
     f_sending:"Sending…",
     f_success:"Message sent. I’ll reply by email.",
     f_error:"Your message could not be sent. Please try again or email me.",
@@ -543,6 +543,7 @@ const I18N = {
     foot_tag:"Japanese Speaking Checkup.",
   },
   ja:{
+    stat_online:"分のオンライン会話",
     f_sending:"送信中…",
     f_success:"メッセージを受け付けました。メールで返信します。",
     f_error:"送信できませんでした。もう一度試すか、メールでご連絡ください。",
@@ -716,6 +717,7 @@ const I18N = {
     foot_tag:"日本語スピーキング・チェックアップ。",
   },
   ko:{
+    stat_online:"분 온라인 대화",
     f_sending:"전송 중…",
     f_success:"메시지가 전송되었습니다. 이메일로 답변드리겠습니다.",
     f_error:"메시지를 보내지 못했습니다. 다시 시도하거나 이메일로 연락해 주세요.",
@@ -889,6 +891,7 @@ const I18N = {
     foot_tag:"일본어 스피킹 체크업.",
   },
   es:{
+    stat_online:"min de conversación en línea",
     f_sending:"Enviando…",
     f_success:"Mensaje enviado. Te responderé por correo.",
     f_error:"No se pudo enviar el mensaje. Inténtalo de nuevo o escríbeme por correo.",
@@ -1062,9 +1065,10 @@ const I18N = {
     foot_tag:"Chequeo de japonés hablado.",
   },
   fr:{
+    stat_online:"min de conversation en ligne",
     f_sending:"Envoi en cours…",
-    f_success:"Message envoyé. Je vous répondrai par e-mail.",
-    f_error:"L’envoi a échoué. Réessayez ou contactez-moi par e-mail.",
+    f_success:"Message envoyé. Je te répondrai par e-mail.",
+    f_error:"L’envoi a échoué. Réessaie ou contacte-moi par e-mail.",
     stat2_pdf:"rapport PDF",
     lang_label:"Langue",
     menu_label:"Menu",
@@ -1289,7 +1293,15 @@ function setMenu(open) {
   nav.classList.toggle('open', open);
   toggle.setAttribute('aria-expanded', String(open));
 }
-toggle.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+const navlinks = document.getElementById('navlinks');
+toggle.addEventListener('click', () => {
+  const open = !nav.classList.contains('open');
+  setMenu(open);
+  if (open) navlinks.querySelector('a').focus();
+});
+navlinks.addEventListener('focusout', event => {
+  if (!navlinks.contains(event.relatedTarget) && event.relatedTarget !== toggle) setMenu(false);
+});
 nav.addEventListener('click', event => {
   if (event.target.closest('a')) setMenu(false);
 });
