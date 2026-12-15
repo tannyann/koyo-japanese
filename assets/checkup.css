@@ -248,3 +248,16 @@ footer { padding: 38px 0 28px; }
   .cta .btn { font-size: .84rem; }
   .cta .btn-primary { padding-inline: 14px; }
 }
+
+/* Text-only speaking sample on the report sheet. */
+.smp-scene { scroll-margin-top: 80px; }
+.scene-choice { display:flex; flex-wrap:wrap; gap:6px; margin:10px 0; }
+.scene-choice button {
+  font:600 .85rem/1.3 var(--sans); min-height:44px; border:1px solid #887652;
+  color:#423827; background:transparent; padding:7px 10px; border-radius:5px; flex:1 1 auto;
+}
+.scene-choice button { cursor:pointer; }
+.scene-choice button[aria-pressed=true] { color:#fff6dc; background:#312b21; border-color:#312b21; }
+.scene-choice button:focus-visible { outline:3px solid #80520d; outline-offset:2px; }
+.smp-scene .scene-line { font-size:1.08rem; line-height:1.8; min-height:3.6em; }
+.scene-line mark { color:#30210b; background:#f8da85; padding:0 2px; }
