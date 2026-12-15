@@ -513,6 +513,7 @@ details[open] .plus{transform:rotate(45deg)}
 </div>
 <div class="grid12" style="align-items: start">
 <div class="rv" style="grid-column: 1 / span 7">
+<a href="#areaPanel" id="walkShortcut" hidden style="color:#efd19c;line-height:1.45;padding:12px 0"></a>
 <div class="mapbox">
 <svg id="walkMap" viewBox="0 0 1000 760" role="group" aria-label="Map of Tokyo with the neighbourhoods I guide">
 <defs>
@@ -564,6 +565,18 @@ details[open] .plus{transform:rotate(45deg)}
 <h3 class="serif sw" style="margin: 14px 0 2px; font-weight: 300; font-size: clamp(36px, 3.6vw, 56px); line-height: 1" id="apName"></h3>
 <p class="mincho mut sw" id="apKanji" style="margin: 0 0 18px; font-size: 17px; letter-spacing: .12em"></p>
 <p class="sw" id="apDesc" style="margin: 0 0 20px; color: #cfc8ba"></p>
+<details id="bridgePreview" hidden style="border-block:1px solid #ffffff30;margin-bottom:20px;padding:12px 0">
+<summary style="cursor:pointer;padding:6px 0;color:#efd19c">Where is kilometre zero?</summary>
+<svg role="img" aria-label="Schematic, north up. The original is in the roadway. A replica is beside the north-west end of the bridge." viewBox="0 0 340 155" style="display:block;width:100%;margin-top:8px;background:#101721">
+  <path d="M0 93H340" stroke="#274562" stroke-width="46"/>
+  <path d="M181 5V150" stroke="#dfd6c5" stroke-width="37"/>
+  <circle cx="181" cy="93" r="6" fill="#9d3423"/>
+  <path d="M188 93H211" stroke="#fff"/>
+  <circle cx="146" cy="44" r="7" fill="#ffcf73"/>
+  <g font-family="system-ui" font-size="14"><text x="132" y="48" text-anchor="end" fill="#ffcf73">Replica · NW</text><text x="218" y="98" fill="#fff">Original</text></g>
+</svg>
+<p class="mut" style="font-size:14px;margin:10px 0">Schematic · Look for the replica on the pavement. This illustration is not a promised stop.</p>
+</details>
 <ol class="sw" id="apStops" style="list-style: none; margin: 0 0 22px; padding: 0; display: flex; flex-direction: column; gap: 10px"></ol>
 <div style="display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid rgba(236,230,218,.25); margin-bottom: 22px">
 <div style="padding: 14px 0; border-bottom: 1px solid rgba(236,230,218,.14)"><p class="cap mut" style="margin: 0">Meeting</p><p class="serif" id="apMeet" style="margin: 2px 0 0; font-size: 21px; line-height: 1.25"></p></div>
@@ -857,6 +870,18 @@ const LEN_NOTE = {2:"The highlights at an easy pace.", 4:"A longer route through
   const NS="http://www.w3.org/2000/svg", map=document.getElementById('walkMap'), pins=document.getElementById('pins'), chips=document.getElementById('areaChips'), halo=document.getElementById('halo'), panel=document.getElementById('areaPanel');
   const $=id=>document.getElementById(id);
   let i=WALKS.findIndex(w=>w.id==='yanaka'), len=2, first=true;
+  const fromLink = new URLSearchParams(location.search).get('area') === 'nihonbashi';
+  const fallback = fromLink ? WALKS.findIndex(w=>w.id==='nihonbashi') : i;
+  let chosen = false;
+  function restoreWalk(){
+    const saved = history.state?.walk;
+    const savedIndex = WALKS.findIndex(w=>w.id===saved?.area);
+    i = savedIndex < 0 ? fallback : savedIndex;
+    len = saved?.hours===4 ? 4 : 2;
+    chosen = fromLink || savedIndex >= 0;
+    render(false);
+    if(saved?.manual!==undefined) $('fArea').value=saved.manual;
+  }
   const el=(tag,attrs)=>{const n=document.createElementNS(NS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);return n;};
   const pick=w=>{i=WALKS.indexOf(w); render(); if(window.matchMedia('(max-width:900px)').matches) panel.scrollIntoView({behavior:'smooth',block:'start'});};
   WALKS.forEach(w=>{
@@ -874,8 +899,21 @@ const LEN_NOTE = {2:"The highlights at an easy pace.", 4:"A longer route through
     row.addEventListener('mouseenter',()=>hl(true)); row.addEventListener('mouseleave',()=>hl(false));
     chips.append(row);
   });
-  function render(){
+  function render(save=true){
     const cur=WALKS[i], th=THEMES[cur.theme];
+    if(save){
+      chosen=true;
+      history.replaceState({...history.state,walk:{area:cur.id,hours:len}},'');
+    }
+    $('walkShortcut').hidden=!fromLink;
+    $('walkShortcut').textContent='View '+cur.name+' · '+len+' h ↓';
+    $('areaPanel').style.scrollMarginTop='88px';
+    $('bridgePreview').hidden=cur.id!=='nihonbashi';
+    if($('bridgePreview').hidden) $('bridgePreview').open=false;
+    if(chosen){
+      $('fArea').value=cur.name;
+      $('fLen').value=len+' hours';
+    }
     panel.style.setProperty('--c',th.c);
     $('apTheme').innerHTML=''; const tt=document.createElement('span'); tt.style.color=th.c; tt.textContent=th.name+' · '+th.jp; $('apTheme').append(tt);
     $('apCount').textContent=String(i+1).padStart(2,'0')+' / '+WALKS.length;
@@ -897,8 +935,22 @@ const LEN_NOTE = {2:"The highlights at an easy pace.", 4:"A longer route through
   $('apPrev').addEventListener('click',()=>go(-1)); $('apNext').addEventListener('click',()=>go(1));
   pins.addEventListener('click',swap); chips.addEventListener('click',e=>{if(e.target.closest('.chip')) swap();});
   document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{len=+b.dataset.len; render();}));
-  $('apBook').addEventListener('click',()=>{ const cur=WALKS[i]; $('fArea').value=cur.name; $('fLen').value=len+' hours'; $('bookForm').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>$('fArea').focus({preventScroll:true}),600); });
-  render();
+  $('apBook').addEventListener('click',()=>{ render(); const cur=WALKS[i]; $('fArea').value=cur.name; $('fLen').value=len+' hours'; $('bookForm').scrollIntoView({behavior:'smooth',block:'center'}); setTimeout(()=>$('fArea').focus({preventScroll:true}),600); });
+  $('fArea').addEventListener('change',()=>{
+    const idx=WALKS.findIndex(w=>w.name===$('fArea').value);
+    if(idx>=0){ i=idx; len=parseInt($('fLen').value,10); render(); }
+    else history.replaceState({...history.state,walk:{area:WALKS[i].id,hours:len,manual:$('fArea').value}},'');
+  });
+  $('fLen').addEventListener('change',()=>{
+    const selected=$('fArea').value;
+    len=parseInt($('fLen').value,10);
+    render();
+    $('fArea').value=selected;
+    if(selected!==WALKS[i].name) history.replaceState({...history.state,walk:{area:WALKS[i].id,hours:len,manual:selected}},'');
+  });
+  restoreWalk();
+  window.addEventListener('pageshow',e=>{if(e.persisted) restoreWalk();});
+  window.addEventListener('popstate',restoreWalk);
 })();
 document.getElementById('yr').textContent = new Date().getFullYear();
 </script>
