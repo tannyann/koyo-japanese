@@ -238,9 +238,21 @@
         </div>
         <div class="smp-scene">
           <div class="smp-k" data-i18n="smp_scene">How it sounds</div>
-          <p><span class="smp-tag" data-i18n="smp_said">You said</span> 「私はアニメが好きです。私は毎日見ます。」</p>
-          <p><span class="smp-tag" data-i18n="smp_hears">A Japanese listener hears</span> <span data-i18n="smp_hears_v">Correct, but stiff — like reading from a textbook. Repeating 私は makes it sound like a speech.</span></p>
-          <p><span class="smp-tag" data-i18n="smp_try">Try</span> 「アニメ、毎日見てます！」</p>
+          <p class="smp-tag" data-i18n="scene_context">Talking about a hobby</p>
+          <div class="scene-choice">
+            <button type="button" aria-pressed="true" data-i18n="scene_polite">Textbook</button>
+            <button type="button" aria-pressed="false" data-i18n="scene_easy">Natural</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <div class="scene-reading">
+              <p class="scene-line" lang="ja"><mark>私は</mark>アニメが好きです。<mark>私は</mark>毎日見ます。</p>
+              <p data-i18n="smp_hears_v">Correct, but stiff — like reading from a textbook. Repeating 私は makes it sound like a speech.</p>
+            </div>
+            <div class="scene-reading">
+              <p class="scene-line" lang="ja">アニメ、毎日見てます！</p>
+              <p data-i18n="scene_short">Still polite, but natural: once the topic is clear, drop 私は and lead with アニメ.</p>
+            </div>
+          </div>
         </div>
         <p class="smp-note" data-i18n="smp_note">The report also gives an approximate JLPT/CEFR level. It's an estimate, not an official result.</p>
       </div>
@@ -507,11 +519,12 @@ const I18N = {
     smp_lc:"Listener comfort",
     smp_type:"Stuck type",
     smp_type_v:"Translation habit — you build the sentence in English first",
+    scene_context:"Talking about a hobby",
+    scene_polite:"Textbook",
+    scene_easy:"Natural",
+    scene_short:"Still polite, but natural: once the topic is clear, drop 私は and lead with アニメ.",
     smp_scene:"How it sounds",
-    smp_said:"You said",
-    smp_hears:"A Japanese listener hears",
     smp_hears_v:"Correct, but stiff — like reading from a textbook. Repeating 私は makes it sound like a speech.",
-    smp_try:"Try",
     smp_note:"The report also gives an approximate JLPT/CEFR level. It's an estimate, not an official result.",
     about_p2:"I'm a language learner myself — right now I'm studying French, Spanish, German, Italian and Korean — so I know what it's like to understand a lot and still freeze when it's your turn to speak. In a checkup I listen the way any Japanese person would, then tell you honestly, kindly and specifically what to do next.",
     af3:"The same 5-point standard for every student",
@@ -684,11 +697,12 @@ const I18N = {
     smp_lc:"日本人の聞き心地",
     smp_type:"詰まりタイプ",
     smp_type_v:"翻訳グセ — 先に英語で文を組み立てている",
+    scene_context:"趣味の話をするとき",
+    scene_polite:"教科書どおり",
+    scene_easy:"自然な言い方",
+    scene_short:"丁寧さはそのままです。話題が分かっていれば「私は」を省き、「アニメ」から始めると自然になります。",
     smp_scene:"こう聞こえる",
-    smp_said:"あなたの文",
-    smp_hears:"日本人の感じ方",
     smp_hears_v:"正しいけれど、かたい。教科書を読んでいるように聞こえます。「私は」をくり返すと、スピーチのようになります。",
-    smp_try:"こう言うと楽",
     smp_note:"レポートには JLPT・CEFR の目安も書きます。公式の判定ではありません。",
     about_p2:"私自身も語学学習者です。今はフランス語・スペイン語・ドイツ語・イタリア語・韓国語を勉強しています。だから、たくさん分かるのに自分の番になると止まってしまう感覚を、よく知っています。チェックアップでは、ふつうの日本人と同じ耳で聞いて、次に何をすればいいかを、正直に、やさしく、具体的にお伝えします。",
     af3:"全員に同じ5段階の基準",
@@ -861,11 +875,12 @@ const I18N = {
     smp_lc:"듣기 편안함",
     smp_type:"막힘 유형",
     smp_type_v:"번역 습관 — 먼저 영어로 문장을 만들어요",
+    scene_context:"취미 이야기를 할 때",
+    scene_polite:"교과서식",
+    scene_easy:"자연스러운 표현",
+    scene_short:"정중함은 그대로예요. 주제가 분명하면 私は를 빼고 アニメ로 시작하면 자연스러워요.",
     smp_scene:"이렇게 들려요",
-    smp_said:"당신의 문장",
-    smp_hears:"일본인은 이렇게 느껴요",
     smp_hears_v:"맞는 문장이지만 딱딱해요. 교과서를 읽는 것처럼 들려요. '私は'를 반복하면 연설처럼 들려요.",
-    smp_try:"이렇게 말해 보세요",
     smp_note:"리포트에는 JLPT·CEFR 기준의 대략적인 수준도 적어요. 공식 판정은 아니에요.",
     about_p2:"저도 언어를 배우는 사람이에요. 지금은 프랑스어·스페인어·독일어·이탈리아어·한국어를 공부하고 있어요. 그래서 많이 알아듣는데도 내 차례가 되면 멈춰 버리는 느낌을 잘 알아요. 체크업에서는 보통 일본인과 같은 귀로 듣고, 다음에 무엇을 하면 좋을지 솔직하게, 친절하게, 구체적으로 알려 드려요.",
     af3:"모든 학생에게 같은 5단계 기준",
@@ -1038,11 +1053,12 @@ const I18N = {
     smp_lc:"Comodidad del oyente",
     smp_type:"Tipo de bloqueo",
     smp_type_v:"Hábito de traducir: construyes la frase primero en inglés",
+    scene_context:"Hablando de un pasatiempo",
+    scene_polite:"De libro",
+    scene_easy:"Natural",
+    scene_short:"Sigue siendo educado, pero natural: si el tema está claro, quita 私は y empieza con アニメ.",
     smp_scene:"Así suena",
-    smp_said:"Dijiste",
-    smp_hears:"Un japonés oye",
     smp_hears_v:"Correcto, pero rígido, como si leyeras un libro de texto. Repetir 私は hace que suene a discurso.",
-    smp_try:"Prueba",
     smp_note:"El informe también da un nivel JLPT/MCER aproximado. Es una estimación, no un resultado oficial.",
     about_p2:"Yo también aprendo idiomas: ahora estudio francés, español, alemán, italiano y coreano. Sé lo que es entender mucho y aun así bloquearse cuando te toca hablar. En el chequeo te escucho como lo haría cualquier japonés y luego te digo con honestidad, amabilidad y detalle qué hacer después.",
     af3:"La misma escala de 5 puntos para todos",
@@ -1215,11 +1231,12 @@ const I18N = {
     smp_lc:"Confort d'écoute",
     smp_type:"Type de blocage",
     smp_type_v:"Réflexe de traduction : tu construis d'abord la phrase en anglais",
+    scene_context:"Parler d'un loisir",
+    scene_polite:"Manuel",
+    scene_easy:"Naturel",
+    scene_short:"Toujours poli, mais naturel : quand le sujet est clair, enlève 私は et commence par アニメ.",
     smp_scene:"Voilà comment ça sonne",
-    smp_said:"Tu as dit",
-    smp_hears:"Un Japonais entend",
     smp_hears_v:"Correct, mais raide, comme si tu lisais un manuel. Répéter 私は donne l'impression d'un discours.",
-    smp_try:"Essaie",
     smp_note:"Le rapport donne aussi un niveau JLPT/CECRL approximatif. C'est une estimation, pas un résultat officiel.",
     about_p2:"J'apprends moi-même des langues : en ce moment le français, l'espagnol, l'allemand, l'italien et le coréen. Je sais ce que c'est de comprendre beaucoup et de bloquer quand vient ton tour de parler. Pendant le bilan, je t'écoute comme le ferait n'importe quel Japonais, puis je te dis honnêtement, gentiment et concrètement quoi faire ensuite.",
     af3:"La même échelle de 5 points pour tous",
@@ -1264,6 +1281,17 @@ const I18N = {
     foot_tag:"Bilan d'oral en japonais.",
   }
 };
+
+const sceneButtons = document.querySelectorAll('.scene-choice button');
+const readings = document.querySelectorAll('.scene-reading');
+function chooseReading(which){
+  sceneButtons.forEach((button,i)=>{
+    button.setAttribute('aria-pressed',String(i===which));
+    readings[i].hidden=i!==which;
+  });
+}
+sceneButtons.forEach((button,i)=>button.addEventListener('click',()=>chooseReading(i)));
+chooseReading(0);
 
 function applyLang(lang){
   const dict = I18N[lang] || I18N.en;
